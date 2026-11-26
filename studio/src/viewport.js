@@ -59,11 +59,12 @@ export async function createViewport(container) {
   removed.visible = false;
   basis.add(removed);
 
-  function updateMesh(target, { positions, indices, groups }) {
+  function updateMesh(target, { positions, indices, groups, normals }) {
     const geometry = new BufferGeometry();
     geometry.setAttribute('position', new BufferAttribute(positions, 3));
-    geometry.setIndex(new BufferAttribute(indices, 1));
-    geometry.computeVertexNormals();
+    if (indices) geometry.setIndex(new BufferAttribute(indices, 1));
+    if (normals) geometry.setAttribute('normal', new BufferAttribute(normals, 3));
+    else geometry.computeVertexNormals();
     for (const { start, count, material } of groups) geometry.addGroup(start, count, material);
     target.geometry.dispose();
     target.geometry = geometry;

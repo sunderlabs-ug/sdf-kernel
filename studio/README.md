@@ -26,6 +26,12 @@ is bundled byte-for-byte under the accompanying
 [BSD 3-Clause license](public/parts/LICENSE). SHA-256:
 `77497f069b91defc8263cd62821680a6b129a70488f95c6c60a4930c615d8630`.
 
+## Native Metal study
+
+Run `npm run live` on a Mac to open the live curved-rib study. The browser
+uses the native Metal engine's exact STL for both the viewport and download.
+[Startup, structural check, and benchmarks](../metal/LIVE.md)
+
 ## MCP App prototype
 
 Run `npm run mcp` from this directory. The server listens on

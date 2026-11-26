@@ -74,3 +74,37 @@ kernel void classify_cells(const device float* sdf  [[buffer(0)]],
     else if (v < -t) r = -1;
     out[(id.z * cp.cellsPerAxis + id.y) * cp.cellsPerAxis + id.x] = r;
 }
+
+// Classify a tile directly from its center so the live loop can skip evaluation
+// of grid vertices belonging solely to certified inside or outside tiles.
+kernel void classify_program(const device Op* ops [[buffer(0)]],
+                             constant Grid& g [[buffer(1)]],
+                             constant CellParams& cp [[buffer(2)]],
+                             device char* out [[buffer(3)]],
+                             uint3 id [[thread_position_in_grid]]) {
+    uint3 center = id * (2 * cp.hw) + cp.hw;
+    float3 p = float3(g.ox, g.oy, g.oz) + float3(center) * g.s;
+    float v = eval_sdf(p, ops, g.nops);
+    out[(id.z * cp.cellsPerAxis + id.y) * cp.cellsPerAxis + id.x] =
+        v > cp.threshold ? 1 : (v < -cp.threshold ? -1 : 0);
+}
+
+kernel void eval_active_grid(const device Op* ops [[buffer(0)]],
+                             constant Grid& g [[buffer(1)]],
+                             constant CellParams& cp [[buffer(2)]],
+                             const device char* tiles [[buffer(3)]],
+                             device float* out [[buffer(4)]],
+                             uint3 id [[thread_position_in_grid]]) {
+    uint size = 2 * cp.hw;
+    uint n = cp.cellsPerAxis;
+    uint3 lo = min((max(id, 1u) - 1u) / size, n - 1);
+    uint3 hi = min(id / size, n - 1);
+    for (uint z = lo.z; z <= hi.z; ++z)
+        for (uint y = lo.y; y <= hi.y; ++y)
+            for (uint x = lo.x; x <= hi.x; ++x)
+                if (tiles[(z * n + y) * n + x] == 0) {
+                    float3 p = float3(g.ox, g.oy, g.oz) + float3(id) * g.s;
+                    out[(id.z * g.n + id.y) * g.n + id.x] = eval_sdf(p, ops, g.nops);
+                    return;
+                }
+}

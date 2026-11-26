@@ -1,4 +1,4 @@
-import SdfKernel.Scene
+import SdfKernel.Live
 
 /-! Writes `out/<scene>.prog` (exact program + grid) and `out/<scene>.ref`
 (float64 SDF on the grid, little-endian, x fastest). -/
@@ -24,6 +24,10 @@ def writeScene (sc : Scene) : IO Unit := do
   IO.FS.writeBinFile s!"out/{sc.name}.ref" buf
   IO.println s!"{sc.name}: {sc.n}^3 grid, {sc.shape.prog.length} ops"
 
-def main : IO Unit := do
+def main (args : List String) : IO Unit := do
   IO.FS.createDirAll "out"
-  for sc in scenes do writeScene sc
+  if args == ["live"] then
+    for sc in liveScenes do writeScene sc
+  else if args.isEmpty then
+    for sc in scenes do writeScene sc
+  else throw (IO.userError "Usage: ref [live]")

@@ -8,7 +8,8 @@
     "verify": "node --test test/*.test.js",
     "mcp:build": "vite build --config mcp/vite.config.js",
     "mcp": "npm run build && npm run mcp:build && node mcp/server.js",
-    "verify:mcp": "npm run mcp:build && node --test mcp/server.test.js"
+    "verify:mcp": "npm run mcp:build && node --test mcp/server.test.js",
+    "live": "sh ../metal/run_live.sh"
   },
   "dependencies": {
     "@coinbase/cdp-sdk": "1.62.0",
