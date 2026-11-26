@@ -1,0 +1,119 @@
+{
+  "nodes": 56291,
+  "hexahedra": 44154,
+  "clamp_nodes": 1188,
+  "foot_nodes": 1481,
+  "foot_area_mm2": 695.25,
+  "residual": 6.4394215973768095e-09,
+  "reaction_balance_error": 2.1841280970053922e-10,
+  "reciprocity_error": 6.36468478579792e-11,
+  "clamp_z": 9.0,
+  "volume_mm3": 18627.46875,
+  "pure_cad_Z_stiffness_n_per_mm": 0.5364906207535226,
+  "peak_gait_work_nmm": 345.0226329559111,
+  "mean_gait_work_nmm": 26.257390253803973,
+  "cases": {
+    "peak_resultant": {
+      "time_ms": 366,
+      "leg": "HL",
+      "force_cad_n": [
+        -18.950029253489564,
+        11.303660453429814,
+        -4.4908051150429475
+      ],
+      "moment_about_foot_cad_nmm": [
+        34.96259548408013,
+        8.600017042391196,
+        -29.179459304850006
+      ],
+      "work_nmm": 78.42475046484513,
+      "foot_displacement_mm": 9.251641471769117,
+      "span_stress_p99_mpa": 8.393858280762037,
+      "bore_region_stress_p99_mpa": 7.120812449556148,
+      "bore_region_max_mpa": 8.184871641095082
+    },
+    "peak_in_plane_bending": {
+      "time_ms": 515,
+      "leg": "HR",
+      "force_cad_n": [
+        -5.344652546400666,
+        12.517517159585768,
+        -4.612864560012611
+      ],
+      "moment_about_foot_cad_nmm": [
+        27.732772280432926,
+        40.2972072382746,
+        77.21860168817678
+      ],
+      "work_nmm": 107.4792466867145,
+      "foot_displacement_mm": 10.375724785221594,
+      "span_stress_p99_mpa": 9.78481821884925,
+      "bore_region_stress_p99_mpa": 7.925399344227332,
+      "bore_region_max_mpa": 8.986319802795975
+    },
+    "peak_out_of_plane_bending": {
+      "time_ms": 545,
+      "leg": "FR",
+      "force_cad_n": [
+        -9.299023927498226,
+        -11.362826183651945,
+        -11.235345012415262
+      ],
+      "moment_about_foot_cad_nmm": [
+        -98.37973437579774,
+        113.7786378998462,
+        -33.644839700912925
+      ],
+      "work_nmm": 345.0226329559111,
+      "foot_displacement_mm": 23.62483086971312,
+      "span_stress_p99_mpa": 17.250003180050314,
+      "bore_region_stress_p99_mpa": 15.701833855489799,
+      "bore_region_max_mpa": 17.49718530088321
+    },
+    "peak_torsion": {
+      "time_ms": 528,
+      "leg": "FR",
+      "force_cad_n": [
+        -7.855531816581818,
+        -11.403660400008098,
+        -10.512018896767994
+      ],
+      "moment_about_foot_cad_nmm": [
+        -99.52603169946084,
+        90.45269490072167,
+        -23.750138652898475
+      ],
+      "work_nmm": 299.74193259363216,
+      "foot_displacement_mm": 21.807824022557853,
+      "span_stress_p99_mpa": 16.128296554252174,
+      "bore_region_stress_p99_mpa": 14.703170746449096,
+      "bore_region_max_mpa": 16.32863824759179
+    },
+    "peak_elastic_work": {
+      "time_ms": 545,
+      "leg": "FR",
+      "force_cad_n": [
+        -9.299023927498226,
+        -11.362826183651945,
+        -11.235345012415262
+      ],
+      "moment_about_foot_cad_nmm": [
+        -98.37973437579774,
+        113.7786378998462,
+        -33.644839700912925
+      ],
+      "work_nmm": 345.0226329559111,
+      "foot_displacement_mm": 23.62483086971312,
+      "span_stress_p99_mpa": 17.250003180050314,
+      "bore_region_stress_p99_mpa": 15.701833855489799,
+      "bore_region_max_mpa": 17.49718530088321
+    }
+  },
+  "pitch_mm": 0.75,
+  "stl_sha256": "5e67ed646e94a33534f1b184e9b6848a00a6ab7cbcadaa96f267158e7119bd18",
+  "removed_g": 0.6007708955818779,
+  "lateral_stiffness_retained": 1.201012762668493,
+  "meets_target": true,
+  "gait_mean_work_change": -0.0992035696584046,
+  "gait_peak_work_change": -0.1425721806929222
+}

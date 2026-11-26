@@ -1,0 +1,191 @@
+{
+  "target_retained": 0.995,
+  "source_mass_g": 18.17503048845066,
+  "selected": {
+    "stl": "solo12-gait-topology-open-span-organic-45.stl",
+    "stl_sha256": "5e67ed646e94a33534f1b184e9b6848a00a6ab7cbcadaa96f267158e7119bd18",
+    "new_openings": 6,
+    "peak_depth_gain": 0.045,
+    "removed_g": 0.6007708955818779,
+    "mesh_results": [
+      {
+        "pitch_mm": 0.75,
+        "lateral_stiffness_retained": 1.201012762668493,
+        "meets_target": true,
+        "gait_mean_work_change": -0.0992035696584046,
+        "gait_peak_work_change": -0.1425721806929222,
+        "hexahedra": 44154,
+        "report": "fea-topology-open-span-organic-45-coarse-z9.json"
+      },
+      {
+        "pitch_mm": 0.5,
+        "lateral_stiffness_retained": 1.0048943493308513,
+        "meets_target": true,
+        "gait_mean_work_change": -0.00044291220822223476,
+        "gait_peak_work_change": -0.0022319085181053966,
+        "hexahedra": 149827,
+        "report": "fea-topology-open-span-organic-45-fine-z9.json"
+      },
+      {
+        "pitch_mm": 0.375,
+        "lateral_stiffness_retained": 1.0160193699997035,
+        "meets_target": true,
+        "gait_mean_work_change": -0.007059312257483907,
+        "gait_peak_work_change": -0.011925632560075061,
+        "hexahedra": 359271,
+        "report": "fea-topology-open-span-organic-45-0p375-z9.json"
+      }
+    ],
+    "passes_all": true
+  },
+  "trials": [
+    {
+      "stl": "solo12-gait-topology-open-span-organic-45.stl",
+      "stl_sha256": "5e67ed646e94a33534f1b184e9b6848a00a6ab7cbcadaa96f267158e7119bd18",
+      "new_openings": 6,
+      "peak_depth_gain": 0.045,
+      "removed_g": 0.6007708955818779,
+      "mesh_results": [
+        {
+          "pitch_mm": 0.75,
+          "lateral_stiffness_retained": 1.201012762668493,
+          "meets_target": true,
+          "gait_mean_work_change": -0.0992035696584046,
+          "gait_peak_work_change": -0.1425721806929222,
+          "hexahedra": 44154,
+          "report": "fea-topology-open-span-organic-45-coarse-z9.json"
+        },
+        {
+          "pitch_mm": 0.5,
+          "lateral_stiffness_retained": 1.0048943493308513,
+          "meets_target": true,
+          "gait_mean_work_change": -0.00044291220822223476,
+          "gait_peak_work_change": -0.0022319085181053966,
+          "hexahedra": 149827,
+          "report": "fea-topology-open-span-organic-45-fine-z9.json"
+        },
+        {
+          "pitch_mm": 0.375,
+          "lateral_stiffness_retained": 1.0160193699997035,
+          "meets_target": true,
+          "gait_mean_work_change": -0.007059312257483907,
+          "gait_peak_work_change": -0.011925632560075061,
+          "hexahedra": 359271,
+          "report": "fea-topology-open-span-organic-45-0p375-z9.json"
+        }
+      ],
+      "passes_all": true
+    },
+    {
+      "stl": "solo12-gait-topology-open-span-organic-65.stl",
+      "stl_sha256": "75a2ff56a6d728c7c6bfa86e50d485dc406d5e49e55133fb18d5c70f16fab48e",
+      "new_openings": 6,
+      "peak_depth_gain": 0.065,
+      "removed_g": 0.48741112030061245,
+      "mesh_results": [
+        {
+          "pitch_mm": 0.75,
+          "lateral_stiffness_retained": 1.2910376205114407,
+          "meets_target": true,
+          "gait_mean_work_change": -0.14196780140137777,
+          "gait_peak_work_change": -0.19808375514419807,
+          "hexahedra": 44604,
+          "report": "fea-topology-open-span-organic-65-coarse-z9.json"
+        },
+        {
+          "pitch_mm": 0.5,
+          "lateral_stiffness_retained": 1.0810823294372014,
+          "meets_target": true,
+          "gait_mean_work_change": -0.04168522913552297,
+          "gait_peak_work_change": -0.062069300302545316,
+          "hexahedra": 151253,
+          "report": "fea-topology-open-span-organic-65-fine-z9.json"
+        },
+        {
+          "pitch_mm": 0.375,
+          "lateral_stiffness_retained": 1.029516817816661,
+          "meets_target": true,
+          "gait_mean_work_change": -0.016089702850909382,
+          "gait_peak_work_change": -0.02377561174677434,
+          "hexahedra": 360153,
+          "report": "fea-topology-open-span-organic-65-0p375-z9.json"
+        }
+      ],
+      "passes_all": true
+    },
+    {
+      "stl": "solo12-gait-topology-open-span-organic-80.stl",
+      "stl_sha256": "4cd402c36fa3babc2d7b6b0dbb95b1653a7c4b1249e5be0b126071f9f05c4755",
+      "new_openings": 6,
+      "peak_depth_gain": 0.08,
+      "removed_g": 0.4024217734880212,
+      "mesh_results": [
+        {
+          "pitch_mm": 0.75,
+          "lateral_stiffness_retained": 1.3303728172611984,
+          "meets_target": true,
+          "gait_mean_work_change": -0.16091293573799748,
+          "gait_peak_work_change": -0.2209394281967435,
+          "hexahedra": 44867,
+          "report": "fea-topology-open-span-organic-80-coarse-z9.json"
+        },
+        {
+          "pitch_mm": 0.5,
+          "lateral_stiffness_retained": 1.1477778046757101,
+          "meets_target": true,
+          "gait_mean_work_change": -0.07536317768110457,
+          "gait_peak_work_change": -0.10918660328581209,
+          "hexahedra": 152436,
+          "report": "fea-topology-open-span-organic-80-fine-z9.json"
+        },
+        {
+          "pitch_mm": 0.375,
+          "lateral_stiffness_retained": 1.0836850412665244,
+          "meets_target": true,
+          "gait_mean_work_change": -0.04449433133993841,
+          "gait_peak_work_change": -0.06508012334873503,
+          "hexahedra": 362554,
+          "report": "fea-topology-open-span-organic-80-0p375-z9.json"
+        }
+      ],
+      "passes_all": true
+    },
+    {
+      "stl": "solo12-gait-topology-open-span-organic-90.stl",
+      "stl_sha256": "143b8b650180740b73fb58662ddad31fec1df067831ee17cd9222ad45216ac6f",
+      "new_openings": 6,
+      "peak_depth_gain": 0.09,
+      "removed_g": 0.3458035106167795,
+      "mesh_results": [
+        {
+          "pitch_mm": 0.75,
+          "lateral_stiffness_retained": 1.3525286172104833,
+          "meets_target": true,
+          "gait_mean_work_change": -0.17005035174759286,
+          "gait_peak_work_change": -0.23242580605182273,
+          "hexahedra": 45004,
+          "report": "fea-topology-open-span-organic-90-coarse-z9.json"
+        },
+        {
+          "pitch_mm": 0.5,
+          "lateral_stiffness_retained": 1.1756164728636034,
+          "meets_target": true,
+          "gait_mean_work_change": -0.08939032377831502,
+          "gait_peak_work_change": -0.12796657479779194,
+          "hexahedra": 152944,
+          "report": "fea-topology-open-span-organic-90-fine-z9.json"
+        },
+        {
+          "pitch_mm": 0.375,
+          "lateral_stiffness_retained": 1.1217008566485867,
+          "meets_target": true,
+          "gait_mean_work_change": -0.06369303744668298,
+          "gait_peak_work_change": -0.09235882215010005,
+          "hexahedra": 364203,
+          "report": "fea-topology-open-span-organic-90-0p375-z9.json"
+        }
+      ],
+      "passes_all": true
+    }
+  ]
+}
