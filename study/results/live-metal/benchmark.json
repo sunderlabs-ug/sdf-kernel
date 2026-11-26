@@ -1,0 +1,132 @@
+{
+  "device": "Apple M4 Max",
+  "browser": "158.0.8127.37",
+  "viewport_px": [
+    1200,
+    800
+  ],
+  "replay": {
+    "dense": {
+      "samples": 68,
+      "metalMS": {
+        "p50": 1.97,
+        "p95": 2.11
+      },
+      "meshMS": {
+        "p50": 12.93,
+        "p95": 13.46
+      },
+      "encodeMS": {
+        "p50": 0.21,
+        "p95": 0.22
+      },
+      "nativeMS": {
+        "p50": 15.08,
+        "p95": 15.66
+      },
+      "responseMS": {
+        "p50": 20.1,
+        "p95": 22.6
+      },
+      "submittedMS": {
+        "p50": 24.2,
+        "p95": 27
+      },
+      "frameMS": {
+        "p50": 50.0,
+        "p95": 50.7
+      }
+    },
+    "sparse": {
+      "samples": 68,
+      "metalMS": {
+        "p50": 0.96,
+        "p95": 1.05
+      },
+      "meshMS": {
+        "p50": 10.64,
+        "p95": 10.88
+      },
+      "encodeMS": {
+        "p50": 0.21,
+        "p95": 0.23
+      },
+      "nativeMS": {
+        "p50": 11.79,
+        "p95": 12.09
+      },
+      "responseMS": {
+        "p50": 16.6,
+        "p95": 19.3
+      },
+      "submittedMS": {
+        "p50": 20.7,
+        "p95": 23.6
+      },
+      "frameMS": {
+        "p50": 33.35,
+        "p95": 50.3
+      }
+    }
+  },
+  "geometry": {
+    "slider_steps_verified": 17,
+    "uncertain_tiles": 144,
+    "total_tiles": 1728,
+    "minimum_rib_gap_mm": 1.7121790224344722,
+    "mass_g_at_step_0": 48.46745217515011,
+    "mass_g_at_step_12": 46.697428188258755
+  },
+  "structural_check": {
+    "step": 12,
+    "browserCheckMS": 23112.665958,
+    "meshes": [
+      {
+        "pitch_mm": 1.25,
+        "retained": 0.9416754769360567,
+        "original": {
+          "stiffness_n_per_mm": 14.58317567610927,
+          "hexahedra": 25564,
+          "residual": 3.0908518338266387e-10,
+          "reaction_error_n": 1.1720402426362853e-10,
+          "stl_sha256": "61a6d6f7202b27a81b2465a2a67277749b7cd24b32ecec8569fbc587dc61bdc5",
+          "fixture_sha256": "c57fd08fb372d070bd56aa0bbd8d2e1d15a7d0021d998254073ecee7eece54b3",
+          "voxel_volume_error": -0.041942436511804515
+        },
+        "edited": {
+          "stiffness_n_per_mm": 13.732618910042499,
+          "hexahedra": 24639,
+          "residual": 2.1953621794177318e-10,
+          "reaction_error_n": 1.2366463408852724e-10,
+          "stl_sha256": "1ac8d475664b517e5db659a5877433db21358a064daf1ef8d261d280d587e838",
+          "fixture_sha256": "c57fd08fb372d070bd56aa0bbd8d2e1d15a7d0021d998254073ecee7eece54b3",
+          "voxel_volume_error": -0.04160818705207059
+        }
+      },
+      {
+        "pitch_mm": 1,
+        "retained": 0.9432790912570684,
+        "original": {
+          "stiffness_n_per_mm": 13.338845111716559,
+          "hexahedra": 48141,
+          "residual": 2.510391170683777e-10,
+          "reaction_error_n": 2.546478583553835e-10,
+          "stl_sha256": "61a6d6f7202b27a81b2465a2a67277749b7cd24b32ecec8569fbc587dc61bdc5",
+          "fixture_sha256": "994bbf69faa80c2cdb800e3dc470a77b7fc608f8973c843beb7eec2e47018c4b",
+          "voxel_volume_error": -0.07626401299056362
+        },
+        "edited": {
+          "stiffness_n_per_mm": 12.582253695398785,
+          "hexahedra": 46412,
+          "residual": 2.5110874652068224e-10,
+          "reaction_error_n": 2.1250201598377316e-10,
+          "stl_sha256": "1ac8d475664b517e5db659a5877433db21358a064daf1ef8d261d280d587e838",
+          "fixture_sha256": "994bbf69faa80c2cdb800e3dc470a77b7fc608f8973c843beb7eec2e47018c4b",
+          "voxel_volume_error": -0.07568444412759767
+        }
+      }
+    ],
+    "solve_ms": 22645.536916010315,
+    "target": 0.995
+  }
+}
