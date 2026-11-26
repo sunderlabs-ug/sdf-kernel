@@ -1,0 +1,27 @@
+.job-results { min-width: 0; }
+.results-heading { margin-bottom: 18px; }
+.results-heading h2 { font-size: 19px; }
+.results-heading .primary-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.job-results h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.result-section, .job-results details { margin-top: 20px; }
+.job-results .result-section { padding: 0; border: 0; }
+.job-results details { padding-top: 14px; border-top: 1px solid var(--line); }
+.job-results summary { cursor: pointer; font-weight: 600; }
+.job-results details h3 { display: none; }
+.job-results table { border-collapse: collapse; width: 100%; font-size: 12px; }
+.job-results th, .job-results td { padding: 8px 4px 8px 0; border-bottom: 1px solid var(--line); }
+.job-results th { text-align: left; font-weight: 500; }
+.job-results thead th { color: var(--muted); font-size: 11px; }
+.job-results td, .job-results thead th:not(:first-child) { text-align: right; font-family: var(--mono); white-space: nowrap; }
+.job-results tbody td, .job-results dd { color: var(--sim); }
+.result-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 0; font-size: 12px; }
+.result-error { color: var(--error-ink); }

@@ -1,0 +1,33 @@
+{
+  "name": "sunderlabs-part-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "verify": "node --test test/*.test.js",
+    "mcp:build": "vite build --config mcp/vite.config.js",
+    "mcp": "npm run build && npm run mcp:build && node mcp/server.js",
+    "verify:mcp": "npm run mcp:build && node --test mcp/server.test.js"
+  },
+  "dependencies": {
+    "@coinbase/cdp-sdk": "1.62.0",
+    "@google-cloud/storage": "9.0.0",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@stellar/stellar-sdk": "17.4.0",
+    "@x402/core": "2.32.0",
+    "@x402/evm": "2.32.0",
+    "@x402/extensions": "2.32.0",
+    "@x402/stellar": "2.32.0",
+    "manifold-3d": "3.5.5",
+    "three": "0.180.0",
+    "viem": "2.58.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "vite": "7.3.8"
+  }
+}

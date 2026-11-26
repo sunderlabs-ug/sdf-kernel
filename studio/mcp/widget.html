@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solo12 gait study</title>
+  <!--styles-->
+</head>
+<body>
+  <main>
+    <header>
+      <p class="wordmark">Sunderlabs</p>
+      <h1>Lighten the Solo12 lower leg</h1>
+      <p>Remove material from the link between knee and foot. Compare what each cut saves and how it changes stiffness.</p>
+    </header>
+    <section class="generation" aria-labelledby="generation-heading">
+      <h2 id="generation-heading">Generate a bore</h2>
+      <form id="generate">
+        <label>Diameter (mm) <input name="diameter" type="number" min="0.5" max="10" step="0.5" value="7.5" required></label>
+        <label>CAD X (mm)
+          <select name="station"><option>28</option><option>36</option><option selected>44</option></select>
+        </label>
+        <button type="submit" disabled>Generate STL</button>
+      </form>
+      <div id="generation-result" hidden>
+        <p id="generation-summary"></p>
+        <div class="result-actions">
+          <button id="open-generated" type="button">Open generated part ↗</button>
+          <button id="download-generated" type="button">Open STL ↗</button>
+        </div>
+      </div>
+      <p id="generation-status" role="status"></p>
+    </section>
+    <div class="controls" id="review-controls" hidden>
+      <label for="design-choice">Design</label>
+      <select id="design-choice" disabled></select>
+      <button id="open-studio" type="button">Open in Part Studio ↗</button>
+    </div>
+    <section id="measurements" aria-label="Design measurements" hidden>
+      <p id="design-goal"></p>
+      <dl>
+        <div><dt>Mass saved</dt><dd id="mass"></dd></div>
+        <div><dt>Lateral stiffness retained · 0.75 mm mesh</dt><dd id="coarse"></dd></div>
+        <div><dt>Lateral stiffness retained · 0.50 mm mesh</dt><dd id="fine"></dd></div>
+        <div id="torsion-row" hidden><dt>Twist stiffness retained · 0.50 mm mesh</dt><dd id="torsion"></dd></div>
+        <div><dt>Change in flex under held-out gait loads</dt><dd id="holdout"></dd></div>
+      </dl>
+      <p id="floor"></p>
+      <p class="details" id="provenance"></p>
+    </section>
+    <p id="status" role="status">Waiting for the study results…</p>
+  </main>
+  <!--module-->
+</body>
+</html>
