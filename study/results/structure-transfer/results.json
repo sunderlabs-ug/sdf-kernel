@@ -1,0 +1,213 @@
+{
+  "target_retained": 0.995,
+  "examples": {
+    "bracket": {
+      "original_stl": "bracket-source.stl",
+      "edited_stl": "bracket-40.stl",
+      "mass_fraction_saved": 0.1189733050429056,
+      "passes_all_meshes": true,
+      "meshes": [
+        {
+          "pitch_mm": 1.0,
+          "stiffness_retained": 1.087048092408861,
+          "original": {
+            "specimen": "bracket",
+            "variant": "source",
+            "pitch_mm": 1.0,
+            "solid_volume_mm3": 18504.0,
+            "stiffness_n_per_mm": 15.843686190466483,
+            "mean_vertical_displacement_mm": 0.6311662500622635,
+            "residual": 8.254206952401448e-11,
+            "reaction_balance_error_n": 1.2808243354811566e-10,
+            "hexahedra": 18496,
+            "voxel_volume_relative_error": -0.0004323389537397304,
+            "stl_sha256": "6ec6d2d38db4afb42893f04018cad5a695b2b681b48f22680cdb5a074cfbc513",
+            "fixture_sha256": "75b29f3813aa5e8fcaa428cb73bd10a085505201d56cbdc71b3d826e77176266"
+          },
+          "edited": {
+            "specimen": "bracket",
+            "variant": "40",
+            "pitch_mm": 1.0,
+            "solid_volume_mm3": 16302.517963486074,
+            "stiffness_n_per_mm": 17.222848850071205,
+            "mean_vertical_displacement_mm": 0.5806240353760439,
+            "residual": 6.27681481984993e-11,
+            "reaction_balance_error_n": 1.0096634639467084e-10,
+            "hexahedra": 16469,
+            "voxel_volume_relative_error": 0.010212044353320682,
+            "stl_sha256": "d3d0caf768ac978d9bb4d811c80be57198d5d9831f15b60fdc86c45ae8945943",
+            "fixture_sha256": "75b29f3813aa5e8fcaa428cb73bd10a085505201d56cbdc71b3d826e77176266"
+          }
+        },
+        {
+          "pitch_mm": 0.5,
+          "stiffness_retained": 1.0607228443369954,
+          "original": {
+            "specimen": "bracket",
+            "variant": "source",
+            "pitch_mm": 0.5,
+            "solid_volume_mm3": 18504.0,
+            "stiffness_n_per_mm": 15.716524190210029,
+            "mean_vertical_displacement_mm": 0.6362730002495777,
+            "residual": 2.5673560180712637e-10,
+            "reaction_balance_error_n": 2.1475443645613268e-10,
+            "hexahedra": 148000,
+            "voxel_volume_relative_error": -0.0002161694768698652,
+            "stl_sha256": "6ec6d2d38db4afb42893f04018cad5a695b2b681b48f22680cdb5a074cfbc513",
+            "fixture_sha256": "f8434f3b48d57eb6d91a241e12f505704587d83834855bc58b9a780059244e50"
+          },
+          "edited": {
+            "specimen": "bracket",
+            "variant": "40",
+            "pitch_mm": 0.5,
+            "solid_volume_mm3": 16302.517963486074,
+            "stiffness_n_per_mm": 16.670876242130774,
+            "mean_vertical_displacement_mm": 0.5998484935499622,
+            "residual": 2.780411113214484e-10,
+            "reaction_balance_error_n": 1.0124878713213548e-10,
+            "hexahedra": 129533,
+            "voxel_volume_relative_error": -0.006802198515250768,
+            "stl_sha256": "d3d0caf768ac978d9bb4d811c80be57198d5d9831f15b60fdc86c45ae8945943",
+            "fixture_sha256": "f8434f3b48d57eb6d91a241e12f505704587d83834855bc58b9a780059244e50"
+          }
+        },
+        {
+          "pitch_mm": 0.4,
+          "stiffness_retained": 1.0813576788367807,
+          "original": {
+            "specimen": "bracket",
+            "variant": "source",
+            "pitch_mm": 0.4,
+            "solid_volume_mm3": 18504.0,
+            "stiffness_n_per_mm": 15.70306788994275,
+            "mean_vertical_displacement_mm": 0.6368182364163782,
+            "residual": 3.6754869107406967e-10,
+            "reaction_balance_error_n": 1.2444800745470275e-10,
+            "hexahedra": 289120,
+            "voxel_volume_relative_error": -1.7293558149389376e-05,
+            "stl_sha256": "6ec6d2d38db4afb42893f04018cad5a695b2b681b48f22680cdb5a074cfbc513",
+            "fixture_sha256": "17211e21c7fffd418e3c23992a7955f7c4d9d1cafee3ddad80ee7ffd467773f3"
+          },
+          "edited": {
+            "specimen": "bracket",
+            "variant": "40",
+            "pitch_mm": 0.4,
+            "solid_volume_mm3": 16302.517963486074,
+            "stiffness_n_per_mm": 16.980633044084875,
+            "mean_vertical_displacement_mm": 0.5889061953131043,
+            "residual": 3.2568474382216284e-10,
+            "reaction_balance_error_n": 2.1474377831509628e-11,
+            "hexahedra": 254410,
+            "voxel_volume_relative_error": -0.0012438546935810146,
+            "stl_sha256": "d3d0caf768ac978d9bb4d811c80be57198d5d9831f15b60fdc86c45ae8945943",
+            "fixture_sha256": "17211e21c7fffd418e3c23992a7955f7c4d9d1cafee3ddad80ee7ffd467773f3"
+          }
+        }
+      ]
+    },
+    "bridge": {
+      "original_stl": "bridge-source.stl",
+      "edited_stl": "bridge-r44.stl",
+      "mass_fraction_saved": 0.13615249308576038,
+      "passes_all_meshes": true,
+      "meshes": [
+        {
+          "pitch_mm": 1.0,
+          "stiffness_retained": 1.0722522115940307,
+          "original": {
+            "specimen": "bridge",
+            "variant": "source",
+            "pitch_mm": 1.0,
+            "solid_volume_mm3": 21504.0,
+            "stiffness_n_per_mm": 209.52089016704386,
+            "mean_vertical_displacement_mm": 0.0477279377346447,
+            "residual": 9.788109924992514e-11,
+            "reaction_balance_error_n": 1.5994316981959855e-11,
+            "hexahedra": 21504,
+            "voxel_volume_relative_error": 0.0,
+            "stl_sha256": "d654d7ff862c6b4895c968efd044ebfc1a60a170aa8954db6ae5251083870c5b",
+            "fixture_sha256": "1950ad2f9a73799b8e5abac7a79fcc3e7efb377f5fe4fa0f3fdd724621083e62"
+          },
+          "edited": {
+            "specimen": "bridge",
+            "variant": "r44",
+            "pitch_mm": 1.0,
+            "solid_volume_mm3": 18576.17678868381,
+            "stiffness_n_per_mm": 224.6592378567628,
+            "mean_vertical_displacement_mm": 0.044511857582174096,
+            "residual": 1.3758324412659748e-10,
+            "reaction_balance_error_n": 8.068212764555938e-12,
+            "hexahedra": 18947,
+            "voxel_volume_relative_error": 0.01996229986043674,
+            "stl_sha256": "3487361c8f06967dc20d6c6b49a7a75384585be8e0fe5aec2911a9437e4de9e5",
+            "fixture_sha256": "1950ad2f9a73799b8e5abac7a79fcc3e7efb377f5fe4fa0f3fdd724621083e62"
+          }
+        },
+        {
+          "pitch_mm": 0.5,
+          "stiffness_retained": 1.0750503327353222,
+          "original": {
+            "specimen": "bridge",
+            "variant": "source",
+            "pitch_mm": 0.5,
+            "solid_volume_mm3": 21504.0,
+            "stiffness_n_per_mm": 211.85852406969784,
+            "mean_vertical_displacement_mm": 0.04720131061004735,
+            "residual": 1.8440257739078516e-10,
+            "reaction_balance_error_n": 6.645350936196337e-11,
+            "hexahedra": 172032,
+            "voxel_volume_relative_error": 0.0,
+            "stl_sha256": "d654d7ff862c6b4895c968efd044ebfc1a60a170aa8954db6ae5251083870c5b",
+            "fixture_sha256": "2bd5b3f17b45681607d7cfa9701174aee22410c743323f31058435f229e50a20"
+          },
+          "edited": {
+            "specimen": "bridge",
+            "variant": "r44",
+            "pitch_mm": 0.5,
+            "solid_volume_mm3": 18576.17678868381,
+            "stiffness_n_per_mm": 227.75857679394295,
+            "mean_vertical_displacement_mm": 0.0439061401803857,
+            "residual": 1.3896523265596883e-10,
+            "reaction_balance_error_n": 6.122036211309023e-11,
+            "hexahedra": 151312,
+            "voxel_volume_relative_error": 0.018185830979062567,
+            "stl_sha256": "3487361c8f06967dc20d6c6b49a7a75384585be8e0fe5aec2911a9437e4de9e5",
+            "fixture_sha256": "2bd5b3f17b45681607d7cfa9701174aee22410c743323f31058435f229e50a20"
+          }
+        },
+        {
+          "pitch_mm": 0.4,
+          "stiffness_retained": 1.0090928761211393,
+          "original": {
+            "specimen": "bridge",
+            "variant": "source",
+            "pitch_mm": 0.4,
+            "solid_volume_mm3": 21504.0,
+            "stiffness_n_per_mm": 212.3977876506979,
+            "mean_vertical_displacement_mm": 0.047081469682940656,
+            "residual": 1.520338573339068e-10,
+            "reaction_balance_error_n": 2.3568702545162523e-11,
+            "hexahedra": 336000,
+            "voxel_volume_relative_error": 2.220446049250313e-16,
+            "stl_sha256": "d654d7ff862c6b4895c968efd044ebfc1a60a170aa8954db6ae5251083870c5b",
+            "fixture_sha256": "ae9a1dc67df78f11fc73c6758cc237bd050e9b7deb8c9c9cb33a8bd82c843c81"
+          },
+          "edited": {
+            "specimen": "bridge",
+            "variant": "r44",
+            "pitch_mm": 0.4,
+            "solid_volume_mm3": 18576.17678868381,
+            "stiffness_n_per_mm": 214.32909442220975,
+            "mean_vertical_displacement_mm": 0.0466572213490571,
+            "residual": 1.8434517243769768e-10,
+            "reaction_balance_error_n": 1.4280132631938613e-11,
+            "hexahedra": 285722,
+            "voxel_volume_relative_error": -0.015609713020197202,
+            "stl_sha256": "3487361c8f06967dc20d6c6b49a7a75384585be8e0fe5aec2911a9437e4de9e5",
+            "fixture_sha256": "ae9a1dc67df78f11fc73c6758cc237bd050e9b7deb8c9c9cb33a8bd82c843c81"
+          }
+        }
+      ]
+    }
+  }
+}

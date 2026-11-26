@@ -69,9 +69,12 @@ def solve_loads(basis, fixed_dofs, loads, e=E, nu=NU):
     else:
         coords = basis.doflocs[:, ::3].T
         near_null = rigid_modes(coords, coords.mean(axis=0))[free] / scale[:, None]
-        hierarchy = smoothed_aggregation_solver(
-            scaled_stiffness.tobsr(blocksize=(3, 3)), B=near_null, max_coarse=180,
-        )
+        # Use node blocks only when constraints fix all three components of a node.
+        fixed_components = np.bincount(fixed_dofs // 3)
+        whole_nodes = np.all((fixed_components == 0) | (fixed_components == 3))
+        amg_matrix = (scaled_stiffness.tobsr(blocksize=(3, 3)) if whole_nodes
+                      else scaled_stiffness.tocsr())
+        hierarchy = smoothed_aggregation_solver(amg_matrix, B=near_null, max_coarse=180)
         preconditioner = hierarchy.aspreconditioner()
         for j, force in enumerate(rhs.T):
             solution, info = cg(scaled_stiffness, scale * force, M=preconditioner,
