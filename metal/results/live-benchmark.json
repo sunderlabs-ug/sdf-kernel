@@ -1,0 +1,358 @@
+{
+  "device": "Apple M4 Max",
+  "macos": "27.2.1",
+  "revision": "7ecb381",
+  "grid": "97^3",
+  "steps": 17,
+  "samples_per_mode": 68,
+  "uncertain_tiles": 144,
+  "total_tiles": 1728,
+  "timing_ms": {
+    "dense": {
+      "metalMS": {
+        "p50": 1.9307295,
+        "p95": 3.33710845
+      },
+      "meshMS": {
+        "p50": 12.3489795,
+        "p95": 13.142106250000001
+      },
+      "encodeMS": {
+        "p50": 0.20318799999999998,
+        "p95": 0.22386875
+      },
+      "nativeMS": {
+        "p50": 14.5582085,
+        "p95": 16.0904898
+      }
+    },
+    "sparse": {
+      "metalMS": {
+        "p50": 0.907084,
+        "p95": 2.2838567
+      },
+      "meshMS": {
+        "p50": 10.156354,
+        "p95": 10.7514568
+      },
+      "encodeMS": {
+        "p50": 0.202271,
+        "p95": 0.2275193
+      },
+      "nativeMS": {
+        "p50": 11.2476455,
+        "p95": 12.6708
+      }
+    }
+  },
+  "edits": [
+    {
+      "step": 0,
+      "stl_sha256": "61a6d6f7202b27a81b2465a2a67277749b7cd24b32ecec8569fbc587dc61bdc5",
+      "bytes": 2709284,
+      "totalTiles": 1728,
+      "ribGapMM": 3.9871790224344728,
+      "nativeMS": 11.423625,
+      "metalMS": 0.637667,
+      "triangles": 54184,
+      "volumeMM3": 52115.53997327968,
+      "uncertainTiles": 144,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 10.557208,
+      "encodeMS": 0.22875
+    },
+    {
+      "step": 1,
+      "stl_sha256": "e5b509c1d84af6521dfc8bc0e8d96c8598ce6e6bd541866eb3242ceed614849b",
+      "bytes": 2707484,
+      "totalTiles": 1728,
+      "ribGapMM": 3.844991522434471,
+      "nativeMS": 11.661083,
+      "metalMS": 0.918166,
+      "triangles": 54148,
+      "volumeMM3": 51963.10825523221,
+      "uncertainTiles": 144,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 10.56425,
+      "encodeMS": 0.178667
+    },
+    {
+      "step": 2,
+      "stl_sha256": "d2685dcf071bee57bd4824c3d995eb82f1bf523c4055f6e0700c55ebbb435032",
+      "bytes": 2705684,
+      "totalTiles": 1728,
+      "ribGapMM": 3.702804022434472,
+      "nativeMS": 12.232208,
+      "metalMS": 2.016833,
+      "triangles": 54112,
+      "volumeMM3": 51810.12083416322,
+      "uncertainTiles": 144,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 9.992958,
+      "encodeMS": 0.222417
+    },
+    {
+      "step": 3,
+      "stl_sha256": "a9d3c21a8f1173cc45a81d7f783d0980ba9e3415d7a9f0fdc10e209eca76b89d",
+      "bytes": 2706684,
+      "totalTiles": 1728,
+      "ribGapMM": 3.560616522434473,
+      "metalMS": 0.968541,
+      "nativeMS": 11.483333,
+      "triangles": 54132,
+      "volumeMM3": 51656.75810210287,
+      "uncertainTiles": 144,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 10.28725,
+      "encodeMS": 0.227542
+    },
+    {
+      "step": 4,
+      "stl_sha256": "43339d916b533adfc3c86f6af9a4c72a82a2144c36b41f40ec1e8711954f52e2",
+      "totalTiles": 1728,
+      "volumeMM3": 51503.38940430483,
+      "triangles": 54084,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 10.62125,
+      "nativeMS": 11.710583,
+      "ribGapMM": 3.4184290224344718,
+      "encodeMS": 0.210417,
+      "uncertainTiles": 144,
+      "metalMS": 0.878916,
+      "bytes": 2704284
+    },
+    {
+      "step": 5,
+      "stl_sha256": "84579449189c1039c889ef86afc84db6ca9b32fd57877fddef786a10424dda83",
+      "totalTiles": 1728,
+      "volumeMM3": 51349.459750141985,
+      "triangles": 54068,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 10.472417,
+      "nativeMS": 11.492292,
+      "ribGapMM": 3.2762415224344728,
+      "encodeMS": 0.211333,
+      "uncertainTiles": 144,
+      "metalMS": 0.808542,
+      "bytes": 2703484
+    },
+    {
+      "step": 6,
+      "stl_sha256": "60f6f00c356dcde0bd08983b0c8d427773d49f11ecd13e8c57124368ba4b802b",
+      "totalTiles": 1728,
+      "volumeMM3": 51194.01374855779,
+      "triangles": 54052,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 10.333875,
+      "nativeMS": 11.438792,
+      "ribGapMM": 3.1340540224344724,
+      "encodeMS": 0.210709,
+      "uncertainTiles": 144,
+      "metalMS": 0.894208,
+      "bytes": 2702684
+    },
+    {
+      "step": 7,
+      "stl_sha256": "0e766e90920a7391a452b87754a8eba8e2967d2dfb05310617a0712c66e52e80",
+      "totalTiles": 1728,
+      "volumeMM3": 51033.137146768735,
+      "triangles": 53992,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 9.964958,
+      "nativeMS": 10.84125,
+      "ribGapMM": 2.991866522434472,
+      "encodeMS": 0.256083,
+      "uncertainTiles": 144,
+      "metalMS": 0.620209,
+      "bytes": 2699684
+    },
+    {
+      "step": 8,
+      "stl_sha256": "5c46be11d20fe859de1f7aab57340b4a89b32f4c81cb7aff61ea0d8937abcf30",
+      "totalTiles": 1728,
+      "volumeMM3": 50869.545225361886,
+      "triangles": 53824,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 9.981167,
+      "nativeMS": 10.788541,
+      "ribGapMM": 2.849679022434473,
+      "encodeMS": 0.198208,
+      "uncertainTiles": 144,
+      "metalMS": 0.609166,
+      "bytes": 2691284
+    },
+    {
+      "step": 9,
+      "stl_sha256": "d2630d07717b7f8b31a86b36179dee7ffae8c26dcd84c378a2f2ee2aefed6db5",
+      "totalTiles": 1728,
+      "volumeMM3": 50704.49937761475,
+      "triangles": 53756,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 10.154333,
+      "nativeMS": 11.2995,
+      "ribGapMM": 2.7074915224344713,
+      "encodeMS": 0.21025,
+      "uncertainTiles": 144,
+      "metalMS": 0.934917,
+      "bytes": 2687884
+    },
+    {
+      "step": 10,
+      "stl_sha256": "57e827a5b05617484c19f4fb8145a87ac93cf7ce34885e232d0ecd479811d750",
+      "totalTiles": 1728,
+      "volumeMM3": 50539.942305723234,
+      "triangles": 53736,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 10.386916,
+      "nativeMS": 11.508208,
+      "ribGapMM": 2.5653040224344723,
+      "encodeMS": 0.189417,
+      "uncertainTiles": 144,
+      "metalMS": 0.931875,
+      "bytes": 2686884
+    },
+    {
+      "step": 11,
+      "stl_sha256": "1cd40e0064ff4d73db90b6f563cecfbae965deedeebc966189ed0aee7080a7ff",
+      "totalTiles": 1728,
+      "volumeMM3": 50376.51595815948,
+      "triangles": 53712,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 10.154083,
+      "nativeMS": 12.4445,
+      "ribGapMM": 2.4231165224344724,
+      "encodeMS": 0.185167,
+      "uncertainTiles": 144,
+      "metalMS": 2.10525,
+      "bytes": 2685684
+    },
+    {
+      "step": 12,
+      "stl_sha256": "1ac8d475664b517e5db659a5877433db21358a064daf1ef8d261d280d587e838",
+      "totalTiles": 1728,
+      "volumeMM3": 50212.28837447178,
+      "triangles": 53740,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 10.265542,
+      "nativeMS": 12.0855,
+      "ribGapMM": 2.280929022434472,
+      "encodeMS": 0.184833,
+      "uncertainTiles": 144,
+      "metalMS": 1.635125,
+      "bytes": 2687084
+    },
+    {
+      "step": 13,
+      "stl_sha256": "14f27e602779050b526ff2f6d8004853f6f9b425c9fadcf30972ce4c5aaf511c",
+      "totalTiles": 1728,
+      "volumeMM3": 50046.49985970241,
+      "triangles": 53728,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 10.39525,
+      "nativeMS": 12.89375,
+      "ribGapMM": 2.138741522434473,
+      "encodeMS": 0.176625,
+      "uncertainTiles": 144,
+      "metalMS": 2.321875,
+      "bytes": 2686484
+    },
+    {
+      "step": 14,
+      "stl_sha256": "fe98fb628909bba71af35132305485b2c834397a1b7f532258ae2da196ed793a",
+      "totalTiles": 1728,
+      "volumeMM3": 49878.304783378735,
+      "triangles": 53668,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 10.231125,
+      "nativeMS": 11.999667,
+      "ribGapMM": 1.9965540224344713,
+      "encodeMS": 0.177167,
+      "uncertainTiles": 144,
+      "metalMS": 1.591375,
+      "bytes": 2683484
+    },
+    {
+      "step": 15,
+      "stl_sha256": "8405fad7aa5190c33c3fabff317ed1efed0a7b0d772fa40c36cc000a62626923",
+      "totalTiles": 1728,
+      "volumeMM3": 49705.331351404246,
+      "triangles": 53652,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 9.926292,
+      "nativeMS": 10.805375,
+      "ribGapMM": 1.8543665224344723,
+      "encodeMS": 0.231791,
+      "uncertainTiles": 144,
+      "metalMS": 0.647292,
+      "bytes": 2682684
+    },
+    {
+      "step": 16,
+      "stl_sha256": "04e723dde6f89a0528643e384fef3b8650e37cb9da08bc0b8e2bd78960a1331d",
+      "totalTiles": 1728,
+      "volumeMM3": 49528.21274829687,
+      "triangles": 53528,
+      "mountClearanceMM": 5.695000000000003,
+      "meshMS": 10.199417,
+      "nativeMS": 11.3645,
+      "ribGapMM": 1.7121790224344722,
+      "encodeMS": 0.190167,
+      "uncertainTiles": 144,
+      "metalMS": 0.974916,
+      "bytes": 2676484
+    }
+  ],
+  "load_average_at_start": "5.21 9.02 10.12 (machine shared with other jobs)",
+  "structural_check": {
+    "source_step": 0,
+    "edited_step": 12,
+    "meshes": [
+      {
+        "pitch_mm": 1.25,
+        "retained": 0.9416754769369348,
+        "original": {
+          "stiffness_n_per_mm": 14.58317567611717,
+          "hexahedra": 25564,
+          "residual": 3.065159707729648e-10,
+          "reaction_error_n": 1.4639134349181404e-10,
+          "stl_sha256": "61a6d6f7202b27a81b2465a2a67277749b7cd24b32ecec8569fbc587dc61bdc5",
+          "fixture_sha256": "c57fd08fb372d070bd56aa0bbd8d2e1d15a7d0021d998254073ecee7eece54b3",
+          "voxel_volume_error": -0.041942436511804515
+        },
+        "edited": {
+          "stiffness_n_per_mm": 13.732618910062742,
+          "hexahedra": 24639,
+          "residual": 2.2093183342101955e-10,
+          "reaction_error_n": 1.319122588938626e-10,
+          "stl_sha256": "1ac8d475664b517e5db659a5877433db21358a064daf1ef8d261d280d587e838",
+          "fixture_sha256": "c57fd08fb372d070bd56aa0bbd8d2e1d15a7d0021d998254073ecee7eece54b3",
+          "voxel_volume_error": -0.04160818705207059
+        }
+      },
+      {
+        "pitch_mm": 1.0,
+        "retained": 0.9432790912553171,
+        "original": {
+          "stiffness_n_per_mm": 13.338845111702053,
+          "hexahedra": 48141,
+          "residual": 2.521691718711827e-10,
+          "reaction_error_n": 2.0262724831354717e-10,
+          "stl_sha256": "61a6d6f7202b27a81b2465a2a67277749b7cd24b32ecec8569fbc587dc61bdc5",
+          "fixture_sha256": "994bbf69faa80c2cdb800e3dc470a77b7fc608f8973c843beb7eec2e47018c4b",
+          "voxel_volume_error": -0.07626401299056362
+        },
+        "edited": {
+          "stiffness_n_per_mm": 12.582253695361741,
+          "hexahedra": 46412,
+          "residual": 2.495102831463883e-10,
+          "reaction_error_n": 1.7461587731304462e-10,
+          "stl_sha256": "1ac8d475664b517e5db659a5877433db21358a064daf1ef8d261d280d587e838",
+          "fixture_sha256": "994bbf69faa80c2cdb800e3dc470a77b7fc608f8973c843beb7eec2e47018c4b",
+          "voxel_volume_error": -0.07568444412759767
+        }
+      }
+    ],
+    "solve_ms": 22737.765124998987,
+    "target": 0.995
+  }
+}
