@@ -1,0 +1,42 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: astral-sh/setup-uv@v5
+      - run: npm ci
+      - name: Geometry and beam-screen tests
+        run: npm test
+      - name: Study environment
+        run: |
+          uv venv --python 3.14 .venv-gait
+          uv pip install --python .venv-gait/bin/python -r study/requirements.txt
+      - name: Export the source and bore geometry
+        run: node study/export_geometry.mjs
+      - name: Solver closed-form checks
+        run: .venv-gait/bin/python study/check_solver.py
+      - name: Gait replay and mass-edit regression
+        run: |
+          .venv-gait/bin/python study/gait.py > /dev/null
+          .venv-gait/bin/python study/check_gait_edit.py candidate
+
+  proofs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          build-args: SdfKernel

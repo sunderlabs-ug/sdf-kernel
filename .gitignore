@@ -1,3 +1,6 @@
 .lake/
 out/
 metal/host
+__pycache__/
+node_modules/
+.venv-gait/
