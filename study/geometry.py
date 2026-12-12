@@ -23,6 +23,12 @@ def study_variant(name):
 
 def read_geometry(name):
     data = json.loads((ROOT / f"{name}.json").read_text())
+    if "vertices" not in data:
+        # Open-span exporters store only metadata; the solid is the exported STL.
+        vertices, faces, volume = read_stl((ROOT / f"solo12-gait-{name}.stl").read_bytes())
+        if abs(volume / data["volume"] - 1) > 1e-6:
+            raise ValueError(f"{name} STL volume {volume} differs from its export record {data['volume']}.")
+        return vertices, faces, data["volume"]
     vertices = np.asarray(data["vertices"], dtype=float).reshape(-1, 3)
     faces = np.asarray(data["faces"], dtype=np.int32).reshape(-1, 3)
     return vertices, faces, data["volume"]
@@ -64,6 +70,16 @@ def cad_frame(leg_index):
 
 def parallel_axis(offset):
     return (offset @ offset) * np.eye(3) - np.outer(offset, offset)
+
+
+def signed_delta(variant):
+    """Edited minus source mass, first moment and inertia about the CAD origin.
+
+    Unlike ``removed_material`` this also represents designs that add material.
+    """
+    source = solid_moments(*read_geometry("source")[:2])
+    edited = solid_moments(*read_geometry(variant)[:2])
+    return tuple(after - before for before, after in zip(source, edited))
 
 
 def removed_material(variant="candidate"):

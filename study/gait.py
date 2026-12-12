@@ -9,7 +9,7 @@ import mujoco as mj
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from geometry import ROOT, cad_frame, parallel_axis, removed_material
+from geometry import ROOT, cad_frame, parallel_axis, signed_delta
 from gait_constants import LEGS, REV, WARMUP
 
 UPSTREAM = ROOT / "upstream/examples"
@@ -36,32 +36,44 @@ def fetch_inputs():
                 path.write_bytes(data)
 
 
-def apply_inertia_delta(model, ids, variant):
-    mass, center, central = removed_material(variant)
-    for i, body in enumerate(ids):
+def robot_model(delta=None):
+    """Compile the robot, adding a signed CAD-frame mass delta to each lower leg.
+
+    ``delta`` is (mass, first moment, inertia) of edited minus source solid,
+    about the CAD origin, in SI units. Editing a compiled MjModel in place
+    leaves MuJoCo's collision bounding volumes in the old inertial frame and
+    drops foot contacts, so the edit goes through MjSpec and recompiles.
+    """
+    path = str(UPSTREAM / "world_solo12.xml")
+    if delta is None:
+        return mj.MjModel.from_xml_path(path)
+    mass, first, inertia = delta
+    spec = mj.MjSpec.from_file(path)
+    for i, leg in enumerate(LEGS):
+        body = spec.body(f"{leg}_LOWER_LEG")
         axes, origin = cad_frame(i)
-        removed_center = origin + axes @ center
-        prior_mass = model.body_mass[body]
-        prior_center = model.body_ipos[body].copy()
-        prior_rotation = Rotation.from_quat(model.body_iquat[body], scalar_first=True).as_matrix()
-        prior_inertia = prior_rotation @ np.diag(model.body_inertia[body]) @ prior_rotation.T
-        next_mass = prior_mass - mass
-        next_center = (prior_mass * prior_center - mass * removed_center) / next_mass
-        next_inertia = (
-            prior_inertia + prior_mass * parallel_axis(prior_center)
-            - axes @ central @ axes.T - mass * parallel_axis(removed_center)
-            - next_mass * parallel_axis(next_center)
+        rotation = Rotation.from_quat(body.iquat, scalar_first=True).as_matrix()
+        prior_mass, prior_center = body.mass, np.array(body.ipos)
+        # Sum both inertias about the body origin, then return to the new center.
+        about_origin = rotation @ np.diag(body.inertia) @ rotation.T + prior_mass * parallel_axis(prior_center)
+        moment = axes @ first
+        about_origin += (
+            axes @ inertia @ axes.T + mass * parallel_axis(origin)
+            + 2 * (origin @ moment) * np.eye(3) - np.outer(origin, moment) - np.outer(moment, origin)
         )
-        principal, vectors = np.linalg.eigh(next_inertia)
+        next_mass = prior_mass + mass
+        next_center = (prior_mass * prior_center + moment + mass * origin) / next_mass
+        principal, vectors = np.linalg.eigh(about_origin - next_mass * parallel_axis(next_center))
         if next_mass <= 0 or principal[0] <= 0 or principal[0] + principal[1] <= principal[2]:
             raise ValueError("The adjusted lower-leg assembly inertia is unphysical.")
         if np.linalg.det(vectors) < 0:
             vectors[:, -1] *= -1
-        model.body_mass[body] = next_mass
-        model.body_ipos[body] = next_center
-        model.body_inertia[body] = principal
-        model.body_iquat[body] = Rotation.from_matrix(vectors).as_quat(scalar_first=True)
-    mj.mj_setConst(model, mj.MjData(model))
+        body.mass = next_mass
+        body.ipos = next_center
+        body.inertia = principal
+        body.iquat = Rotation.from_matrix(vectors).as_quat(scalar_first=True)
+        body.explicitinertial = True
+    return spec.compile()
 
 
 def world_frames(data, ids):
@@ -106,10 +118,12 @@ def contact_wrenches(model, data, floor, geom_to_leg, bases, centers):
 
 
 def rollout(xs, fs, variant, initial_height_offset=0.0):
-    model = mj.MjModel.from_xml_path(str(UPSTREAM / "world_solo12.xml"))
+    model = robot_model(None if variant == "source" else signed_delta(variant))
+    return replay(model, xs, fs, initial_height_offset)
+
+
+def replay(model, xs, fs, initial_height_offset=0.0):
     ids = [model.body(f"{leg}_LOWER_LEG").id for leg in LEGS]
-    if variant != "source":
-        apply_inertia_delta(model, ids, variant)
     data = mj.MjData(model)
     data.qpos[:] = xs[0, np.r_[0:3, 6, 3:6, 7:19]]
     data.qpos[2] += initial_height_offset
