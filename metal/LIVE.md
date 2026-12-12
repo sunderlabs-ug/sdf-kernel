@@ -1,57 +1,56 @@
-# Live curved-rib study
+# Curved-rib edit loop on Metal
 
-Run on a Mac with Metal, Swift, Lean, Node.js, and a WebGPU-enabled browser.
-Install Studio's Node dependencies and the [study Python environment](../study/README.md)
-at `.venv-gait` for the structural check. From the repository root:
+A purpose-built specimen: a plate with three curved openings, where one
+discrete parameter (the centre opening's radius) takes 17 values. Each value
+is a separate program emitted by the Lean reference and certified before the
+Metal engine runs it.
 
-```sh
-npm --prefix studio run live
-```
-
-Open [the local study](http://127.0.0.1:5192/live.html). The startup command
-builds the Lean reference, emits the 17 allowed edits, and checks each
-program and its numerical threshold before starting the local server. Move
-**Center opening** to edit the solid. **Download STL** uses the bytes
-from the edit response. **Run structural check** evaluates those bytes
-against the smallest opening using nominal PA12, a fixed left pad, and
-10 N of distributed lateral load on the right pad. The report covers
-1.25 and 1.0 mm linear FEA screens. The browser verifies the input hash.
-
-The browser runs the viewport. The native Metal process classifies
-tiles with a threshold that accounts for float32 error, then evaluates
-the field only at grid points incident to uncertain tiles. Swift
-extracts the surface with marching tetrahedra and writes the binary STL.
-The preview uses the resulting STL's triangles. Clearance is the
-distance along the X axis from the cutting spheres to the protected
-end pads. Rib gap is the minimum gap between the edited cutter and the
-two neighboring cutters.
-
-The Lean proof applies to the sign of the field in a classified tile.
-The interval checker supplies the finite-precision error premise for
-the emitted programs. These checks leave the discretized mesh's geometric
-accuracy and the linear FEA as separate numerical results. The specimen
-is purpose-built, with a 97³ grid and one discrete parameter. The structural
-check covers the stated static fixture.
-
-## Verify and benchmark
+Run on a Mac with Metal, Swift, Lean and the
+[study Python environment](../study/README.md#reproduce) at `.venv-gait`:
 
 ```sh
-.venv-gait/bin/python metal/verify_live.py
+sh metal/run_live.sh
 ```
 
-This checks all 17 sparse and dense Metal edit responses for identical
-STL bytes, consistent winding, closed edges, and the three through-openings.
-It writes `out/live-parity.json`.
+The script builds the Lean reference, emits the 17 programs, certifies each
+one with [the margin verifier](MARGIN.md), compiles the Swift engine and runs
+`metal/verify_live.py`. The verifier checks that sparse and dense evaluation
+produce byte-identical STLs for every edit, and that each surface is closed,
+consistently wound and has exactly three through-openings. It writes the
+meshes to `out/live/` and timings to `out/live-benchmark.json`.
 
-In the live page's developer console, run `await window.benchMetal()`.
-The runner warms both paths, alternates their order, and times four
-replays of all edits per mode. Dense and sparse modes share the same
-geometry, triangle extraction, mesh encoding, and browser renderer.
-The returned observations include these wall times.
+## How an edit runs
 
-- `metalMS` includes Metal buffer allocation, submission, and completion.
-- `nativeMS` extends that measurement through mesh extraction and STL encoding.
-- `responseMS` ends when the browser receives the complete binary STL.
-- `submittedMS` ends after browser mesh upload is requested through Three.js.
-- `frameMS` ends after two animation-frame callbacks. It gives the browser a
-  paint opportunity and includes refresh scheduling.
+The Metal engine classifies 12³ tiles from their centre values with a
+threshold that accounts for float32 error. It then evaluates the field only
+at grid points incident to tiles it could not classify. Swift extracts the
+surface with marching tetrahedra and writes a binary STL. Dense mode
+evaluates every grid point and shares the same mesher and encoder.
+
+Timings per edit, from the engine's own clock:
+
+- `metalMS`: buffer allocation, command submission and completion.
+- `meshMS`: surface extraction on the CPU.
+- `encodeMS`: binary STL encoding.
+- `nativeMS`: all of the above.
+
+[Recorded run](results/live-benchmark.json).
+
+## Structural check
+
+```sh
+.venv-gait/bin/python study/solve_live.py out/live/rib-0.stl out/live/rib-12.stl
+```
+
+This compares the smallest opening with step 12 using nominal PA12, a fixed
+left pad and 10 N of distributed load on the right pad, on 1.25 mm and 1.0 mm
+voxel grids. It is a linear screen for this fixture only.
+
+## What is and is not certified
+
+The Lean proof fixes the sign of the field on every classified tile, given
+the float32 error bound that the interval checker establishes for each
+emitted program. The 17 programs are certified; an arbitrary new edit needs
+its own run of the checker. The certificate does not cover the mesher's
+geometric accuracy, the correspondence between the Lean `FShape` and the
+emitted program beyond the checked evaluation, or the structural result.
