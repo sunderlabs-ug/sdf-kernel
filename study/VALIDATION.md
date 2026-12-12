@@ -91,6 +91,25 @@ across all three grids: planned-load work +1.67%, +1.56% and +1.54%, torsion
 
 ![Mass saved against compliance change](../docs/images/tradeoff-light.png)
 
+## Body-fitted reference
+
+[TET-REFERENCE.md](TET-REFERENCE.md) re-solves the source and the bore on
+gmsh quadratic tetrahedra with the same fixture. The code passes NAFEMS LE10
+(σyy at D within 0.29% of −5.38 MPa), and source CAD-Z stiffness converges to
+0.502 N/mm, with the two finest meshes 0.66% apart.
+
+- The voxel grids read −11.0%, −0.6% and +3.8% against that value at 0.75,
+  0.5 and 0.375 mm. They do not converge from one side, likely because the
+  stair-stepped foot patch (748 mm² of voxel faces against 434 mm² on the
+  exact surface) changes with pitch. Relative comparisons on matched grids are
+  more reliable than absolute values.
+- The voxel grids overstate the bore's loss: it keeps 99.7–99.9% of CAD-Z
+  stiffness on tetrahedra against 99.1–99.3% on voxels.
+- The open span and curved-rib STLs could not be meshed: gmsh reports
+  overlapping facets near the thin rails. Their body-fitted check needs a
+  mesh-repair step first, so the voxel numbers above are the only ones for
+  those designs.
+
 ## Decision
 
 The gate was at least 3% mass saved inside the original envelope with at most
@@ -101,7 +120,9 @@ The gate was at least 3% mass saved inside the original envelope with at most
 - The open span saves 1.07 g (5.9%) inside the envelope at +1.6% compliance
   under planned loads and +2.6% under replay loads, but gives up 12% of
   torsional and 8% of axial stiffness. That is a trade an engineer could
-  choose, not an improvement.
+  choose, not an improvement. Because voxels overstated the bore's loss,
+  the open span's verdict stays provisional until its STL meshes cleanly on
+  the body-fitted reference.
 - The curved-rib span only matches the source by adding material outside the
   envelope; the depth-only control shows thickening alone buys 1–2% stiffness.
 

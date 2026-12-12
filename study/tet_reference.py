@@ -26,7 +26,6 @@ from tet_fem import dof_rigid_modes, facet_geometry, mesh_stl, solve, stiffness,
 
 SIZES = (2.0, 1.414, 1.0, 0.707)
 VARIANTS = {"source": None, "candidate": "candidate.json",
-            "topology-open-span-0": "solo12-gait-topology-open-span-0.stl",
             "topology-open-span-organic-45": "solo12-gait-topology-open-span-organic-45.stl"}
 CLAMP_Z = 9.0
 DIRECTIONS = ("Fx", "Fy", "Fz", "Mx", "My", "Mz")
