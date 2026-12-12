@@ -27,6 +27,8 @@ jobs:
         run: node study/export_geometry.mjs
       - name: Solver closed-form checks
         run: .venv-gait/bin/python study/check_solver.py
+      - name: Topology optimiser checks
+        run: .venv-gait/bin/python -m topopt.check
       - name: Gait replay and mass-edit regression
         run: |
           .venv-gait/bin/python study/gait.py > /dev/null
