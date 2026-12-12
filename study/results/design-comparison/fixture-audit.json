@@ -1,0 +1,51 @@
+{
+  "floor_friction": 0.6,
+  "friction_cone": "pyramidal",
+  "floor_condim": 6,
+  "replay_force_max_n": 22.517630402327843,
+  "planned_force_max_n": 9.530060442958925,
+  "replay_friction_ratio_percentiles": {
+    "50": 0.2876235775347102,
+    "95": 0.599999999999997,
+    "99": 0.6000000000000023,
+    "100": 0.6000000000000045
+  },
+  "planned_friction_ratio_max": 0.07200030546354408,
+  "stance_frames_at_friction_limit": 0.09326519437853623,
+  "cad_z_force_abs_percentiles_n": {
+    "50": 0.6163221513569932,
+    "99": 8.726030955652357,
+    "100": 11.235345012415262
+  },
+  "peak_out_of_plane_case": {
+    "leg": "FR",
+    "time_ms": 545,
+    "replay_force_n": 18.48833801162439,
+    "world_vertical_n": 16.439888600883286,
+    "friction_ratio": 0.5145197134782782,
+    "planned_force_n": 8.664429608888181,
+    "linear_foot_displacement_mm": 25.281612163833493
+  },
+  "clamp_sensitivity_coarse": {
+    "6": {
+      "clamp_nodes": 1468,
+      "cad_z_stiffness_n_per_mm": 0.4480773279418428,
+      "mean_gait_work_nmm": 28.889044531554383
+    },
+    "9": {
+      "clamp_nodes": 1188,
+      "cad_z_stiffness_n_per_mm": 0.4466985176423194,
+      "mean_gait_work_nmm": 29.149083377080856
+    },
+    "12": {
+      "clamp_nodes": 716,
+      "cad_z_stiffness_n_per_mm": 0.44332505885715134,
+      "mean_gait_work_nmm": 30.46234250790425
+    }
+  },
+  "clamp_stiffness_change": {
+    "6": 0.0030866686256332265,
+    "9": 0.0,
+    "12": -0.007551981150448417
+  }
+}

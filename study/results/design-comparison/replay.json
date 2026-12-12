@@ -1,0 +1,780 @@
+{
+  "offsets_mm": [
+    -0.5,
+    -0.25,
+    0.0,
+    0.25,
+    0.5
+  ],
+  "source": {
+    "-0.5": {
+      "min_height_m": 0.21010604151328954,
+      "travel_m": 0.7335573018937384,
+      "robot_mass_kg": 2.4999993099999993,
+      "mean_vertical_to_weight": 1.0095240278661386,
+      "peak_foot_vertical_n": 22.071563180759977,
+      "torque_rms_nm": 0.6806083802343313,
+      "max_joint_command_nm": 1.8,
+      "positive_joint_work_j": 9.75066997899135,
+      "positive_joint_work_per_meter_j": 14.153150734693789,
+      "contact_frames_by_leg": [
+        1178,
+        1321,
+        1564,
+        1412
+      ]
+    },
+    "-0.25": {
+      "min_height_m": 0.20968489353499178,
+      "travel_m": 0.7323797019787286,
+      "robot_mass_kg": 2.4999993099999993,
+      "mean_vertical_to_weight": 1.0092800910030049,
+      "peak_foot_vertical_n": 22.100434721393743,
+      "torque_rms_nm": 0.6801196262597103,
+      "max_joint_command_nm": 1.8,
+      "positive_joint_work_j": 9.718597324172851,
+      "positive_joint_work_per_meter_j": 14.124659605794594,
+      "contact_frames_by_leg": [
+        1177,
+        1318,
+        1571,
+        1411
+      ]
+    },
+    "0.0": {
+      "min_height_m": 0.20977507960761038,
+      "travel_m": 0.732394810163377,
+      "robot_mass_kg": 2.4999993099999993,
+      "mean_vertical_to_weight": 1.0094704046284686,
+      "peak_foot_vertical_n": 22.068195435132584,
+      "torque_rms_nm": 0.6790290284587566,
+      "max_joint_command_nm": 1.8,
+      "positive_joint_work_j": 9.721077878085019,
+      "positive_joint_work_per_meter_j": 14.12165615976651,
+      "contact_frames_by_leg": [
+        1177,
+        1319,
+        1569,
+        1414
+      ]
+    },
+    "0.25": {
+      "min_height_m": 0.20991496350520777,
+      "travel_m": 0.7316500899623541,
+      "robot_mass_kg": 2.4999993099999993,
+      "mean_vertical_to_weight": 1.0095110690400477,
+      "peak_foot_vertical_n": 22.127798722180522,
+      "torque_rms_nm": 0.6804423962973873,
+      "max_joint_command_nm": 1.8,
+      "positive_joint_work_j": 9.759308306452068,
+      "positive_joint_work_per_meter_j": 14.183543430444224,
+      "contact_frames_by_leg": [
+        1177,
+        1321,
+        1564,
+        1419
+      ]
+    },
+    "0.5": {
+      "min_height_m": 0.210074912119855,
+      "travel_m": 0.7287099256351975,
+      "robot_mass_kg": 2.4999993099999993,
+      "mean_vertical_to_weight": 1.0097909489711885,
+      "peak_foot_vertical_n": 22.376530083521203,
+      "torque_rms_nm": 0.6814128005167103,
+      "max_joint_command_nm": 1.8,
+      "positive_joint_work_j": 9.778537432265939,
+      "positive_joint_work_per_meter_j": 14.259169848566234,
+      "contact_frames_by_leg": [
+        1180,
+        1323,
+        1568,
+        1408
+      ]
+    }
+  },
+  "candidate": {
+    "mass_delta_g_per_leg": -0.1582055887734135,
+    "by_offset_mm": {
+      "-0.5": {
+        "min_height_m": 0.20977847393053928,
+        "travel_m": 0.7315313932757647,
+        "robot_mass_kg": 2.4993664876449055,
+        "mean_vertical_to_weight": 1.0096130326290849,
+        "peak_foot_vertical_n": 22.096534271006888,
+        "torque_rms_nm": 0.6805128808021967,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.699192284539606,
+        "positive_joint_work_per_meter_j": 14.11984693060285,
+        "contact_frames_by_leg": [
+          1179,
+          1321,
+          1566,
+          1419
+        ]
+      },
+      "-0.25": {
+        "min_height_m": 0.20980227326990364,
+        "travel_m": 0.7316805747731462,
+        "robot_mass_kg": 2.4993664876449055,
+        "mean_vertical_to_weight": 1.0095893437043417,
+        "peak_foot_vertical_n": 22.094983432466456,
+        "torque_rms_nm": 0.6798136239700688,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.729531965323456,
+        "positive_joint_work_per_meter_j": 14.154835560880665,
+        "contact_frames_by_leg": [
+          1180,
+          1319,
+          1564,
+          1415
+        ]
+      },
+      "0.0": {
+        "min_height_m": 0.21005521917868378,
+        "travel_m": 0.7300887860389949,
+        "robot_mass_kg": 2.4993664876449055,
+        "mean_vertical_to_weight": 1.0095999675835219,
+        "peak_foot_vertical_n": 22.116016574577177,
+        "torque_rms_nm": 0.6800257378247023,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.714664359748824,
+        "positive_joint_work_per_meter_j": 14.15967109390909,
+        "contact_frames_by_leg": [
+          1174,
+          1320,
+          1565,
+          1415
+        ]
+      },
+      "0.25": {
+        "min_height_m": 0.2100591841693958,
+        "travel_m": 0.7293577987879283,
+        "robot_mass_kg": 2.4993664876449055,
+        "mean_vertical_to_weight": 1.0095968860889253,
+        "peak_foot_vertical_n": 22.127656016053777,
+        "torque_rms_nm": 0.6805035583958864,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.702238266996737,
+        "positive_joint_work_per_meter_j": 14.147638023651252,
+        "contact_frames_by_leg": [
+          1174,
+          1318,
+          1565,
+          1420
+        ]
+      },
+      "0.5": {
+        "min_height_m": 0.21001724892744644,
+        "travel_m": 0.7293661170118596,
+        "robot_mass_kg": 2.4993664876449055,
+        "mean_vertical_to_weight": 1.009873432465759,
+        "peak_foot_vertical_n": 22.416651924122025,
+        "torque_rms_nm": 0.6812398325197558,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.787660456138905,
+        "positive_joint_work_per_meter_j": 14.258824816628177,
+        "contact_frames_by_leg": [
+          1180,
+          1324,
+          1562,
+          1415
+        ]
+      }
+    },
+    "positive_joint_work_per_meter_j": {
+      "relative_change": [
+        -0.002353101773253874,
+        0.0021364022870817845,
+        0.002691960044381103,
+        -0.002531483544225166,
+        -2.4197196731745585e-05
+      ],
+      "mean": -1.6084036549579573e-05,
+      "std": 0.002436988537413387,
+      "measurable": false
+    },
+    "peak_foot_vertical_n": {
+      "relative_change": [
+        0.0011313693571408656,
+        -0.0002466598053842972,
+        0.002166970996117845,
+        -6.449178634349018e-06,
+        0.0017930322731480874
+      ],
+      "mean": 0.0009676527284776304,
+      "std": 0.0010688601744019376,
+      "measurable": false
+    }
+  },
+  "topology": {
+    "mass_delta_g_per_leg": -0.11092425952043822,
+    "by_offset_mm": {
+      "-0.5": {
+        "min_height_m": 0.2096672326266212,
+        "travel_m": 0.7313610703278968,
+        "robot_mass_kg": 2.499555612961918,
+        "mean_vertical_to_weight": 1.0091658139545818,
+        "peak_foot_vertical_n": 22.099092756785637,
+        "torque_rms_nm": 0.680618091057487,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.700432015198164,
+        "positive_joint_work_per_meter_j": 14.125154384567052,
+        "contact_frames_by_leg": [
+          1180,
+          1320,
+          1570,
+          1406
+        ]
+      },
+      "-0.25": {
+        "min_height_m": 0.20987461702258658,
+        "travel_m": 0.7324866130619185,
+        "robot_mass_kg": 2.499555612961918,
+        "mean_vertical_to_weight": 1.0095593513168102,
+        "peak_foot_vertical_n": 22.097569532694006,
+        "torque_rms_nm": 0.6801929645171286,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.729018226095246,
+        "positive_joint_work_per_meter_j": 14.137508961584873,
+        "contact_frames_by_leg": [
+          1180,
+          1319,
+          1569,
+          1410
+        ]
+      },
+      "0.0": {
+        "min_height_m": 0.210080652329834,
+        "travel_m": 0.7308535416522267,
+        "robot_mass_kg": 2.499555612961918,
+        "mean_vertical_to_weight": 1.009564940712665,
+        "peak_foot_vertical_n": 22.118594505407728,
+        "torque_rms_nm": 0.6791729303336937,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.669268132947854,
+        "positive_joint_work_per_meter_j": 14.077810750637264,
+        "contact_frames_by_leg": [
+          1173,
+          1318,
+          1563,
+          1414
+        ]
+      },
+      "0.25": {
+        "min_height_m": 0.2099206328347921,
+        "travel_m": 0.7249620191605844,
+        "robot_mass_kg": 2.499555612961918,
+        "mean_vertical_to_weight": 1.0095834438248816,
+        "peak_foot_vertical_n": 22.131149050480406,
+        "torque_rms_nm": 0.6814506667587483,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.639732866522404,
+        "positive_joint_work_per_meter_j": 14.147173332180806,
+        "contact_frames_by_leg": [
+          1174,
+          1313,
+          1562,
+          1417
+        ]
+      },
+      "0.5": {
+        "min_height_m": 0.21007993833104388,
+        "travel_m": 0.7292423278791921,
+        "robot_mass_kg": 2.499555612961918,
+        "mean_vertical_to_weight": 1.0098294271825334,
+        "peak_foot_vertical_n": 22.41706690533219,
+        "torque_rms_nm": 0.681244529576497,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.789632827894701,
+        "positive_joint_work_per_meter_j": 14.26426786123212,
+        "contact_frames_by_leg": [
+          1182,
+          1324,
+          1564,
+          1409
+        ]
+      }
+    },
+    "positive_joint_work_per_meter_j": {
+      "relative_change": [
+        -0.001978100187833731,
+        0.0009097108283591115,
+        -0.0031048347752697936,
+        -0.0025642462648193254,
+        0.00035752520799081644
+      ],
+      "mean": -0.0012759890383145845,
+      "std": 0.0017988118424087703,
+      "measurable": false
+    },
+    "peak_foot_vertical_n": {
+      "relative_change": [
+        0.0012472870997037866,
+        -0.00012964399731751897,
+        0.0022837875631149807,
+        0.00015140811528291387,
+        0.001811577651212426
+      ],
+      "mean": 0.0010728832863993176,
+      "std": 0.0010413409121341414,
+      "measurable": false
+    }
+  },
+  "topology-matched": {
+    "mass_delta_g_per_leg": -0.15864068922592442,
+    "by_offset_mm": {
+      "-0.5": {
+        "min_height_m": 0.21007378025032938,
+        "travel_m": 0.7330955927359922,
+        "robot_mass_kg": 2.4993647472430967,
+        "mean_vertical_to_weight": 1.0094357879041451,
+        "peak_foot_vertical_n": 22.05124236634092,
+        "torque_rms_nm": 0.6811719589267874,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.74010293116495,
+        "positive_joint_work_per_meter_j": 14.14714303103351,
+        "contact_frames_by_leg": [
+          1179,
+          1324,
+          1567,
+          1417
+        ]
+      },
+      "-0.25": {
+        "min_height_m": 0.21008054250914449,
+        "travel_m": 0.7318522760886458,
+        "robot_mass_kg": 2.4993647472430967,
+        "mean_vertical_to_weight": 1.0095628727850625,
+        "peak_foot_vertical_n": 22.095685505390854,
+        "torque_rms_nm": 0.680666741470444,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.69186837902252,
+        "positive_joint_work_per_meter_j": 14.096475628084525,
+        "contact_frames_by_leg": [
+          1178,
+          1321,
+          1567,
+          1415
+        ]
+      },
+      "0.0": {
+        "min_height_m": 0.2099175114917972,
+        "travel_m": 0.7302462910551974,
+        "robot_mass_kg": 2.4993647472430967,
+        "mean_vertical_to_weight": 1.0095076729088939,
+        "peak_foot_vertical_n": 22.116701634340767,
+        "torque_rms_nm": 0.6793269271337077,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.687910109314616,
+        "positive_joint_work_per_meter_j": 14.117388473171005,
+        "contact_frames_by_leg": [
+          1175,
+          1318,
+          1565,
+          1413
+        ]
+      },
+      "0.25": {
+        "min_height_m": 0.2099323362763948,
+        "travel_m": 0.7304679244749294,
+        "robot_mass_kg": 2.4993647472430967,
+        "mean_vertical_to_weight": 1.0097346073393638,
+        "peak_foot_vertical_n": 22.075957568200966,
+        "torque_rms_nm": 0.6797594991049631,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.698926397378422,
+        "positive_joint_work_per_meter_j": 14.119907198266102,
+        "contact_frames_by_leg": [
+          1174,
+          1315,
+          1567,
+          1415
+        ]
+      },
+      "0.5": {
+        "min_height_m": 0.20992707056036822,
+        "travel_m": 0.7293487878683059,
+        "robot_mass_kg": 2.4993647472430967,
+        "mean_vertical_to_weight": 1.0097880014983371,
+        "peak_foot_vertical_n": 22.415242311671403,
+        "torque_rms_nm": 0.6812222167291011,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.805018738525636,
+        "positive_joint_work_per_meter_j": 14.284427387696805,
+        "contact_frames_by_leg": [
+          1183,
+          1323,
+          1564,
+          1415
+        ]
+      }
+    },
+    "positive_joint_work_per_meter_j": {
+      "relative_change": [
+        -0.00042447817965729495,
+        -0.0019953739415077276,
+        -0.00030220864657948265,
+        -0.004486624410197204,
+        0.0017713190458357175
+      ],
+      "mean": -0.0010874732264211985,
+      "std": 0.0023241884942342655,
+      "measurable": false
+    },
+    "peak_foot_vertical_n": {
+      "relative_change": [
+        -0.000920678533397723,
+        -0.000214892424640456,
+        0.002198013849875613,
+        -0.0023428066492484634,
+        0.0017300371418493832
+      ],
+      "mean": 8.993467688767076e-05,
+      "std": 0.0018819154389663074,
+      "measurable": false
+    }
+  },
+  "topology-trimmed": {
+    "mass_delta_g_per_leg": -0.0970823732028836,
+    "by_offset_mm": {
+      "-0.5": {
+        "min_height_m": 0.20966714963510158,
+        "travel_m": 0.7313646982563949,
+        "robot_mass_kg": 2.4996109805071884,
+        "mean_vertical_to_weight": 1.0091669715137759,
+        "peak_foot_vertical_n": 22.099677725120067,
+        "torque_rms_nm": 0.6806414083826585,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.700974402873902,
+        "positive_joint_work_per_meter_j": 14.125881042869,
+        "contact_frames_by_leg": [
+          1180,
+          1320,
+          1570,
+          1406
+        ]
+      },
+      "-0.25": {
+        "min_height_m": 0.20967741139290488,
+        "travel_m": 0.7307234236184434,
+        "robot_mass_kg": 2.4996109805071884,
+        "mean_vertical_to_weight": 1.0091364082730025,
+        "peak_foot_vertical_n": 22.0664803493458,
+        "torque_rms_nm": 0.6809569462219738,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.751583480475958,
+        "positive_joint_work_per_meter_j": 14.206709650187392,
+        "contact_frames_by_leg": [
+          1182,
+          1322,
+          1569,
+          1413
+        ]
+      },
+      "0.0": {
+        "min_height_m": 0.20978031453154797,
+        "travel_m": 0.7310331769410094,
+        "robot_mass_kg": 2.4996109805071884,
+        "mean_vertical_to_weight": 1.0095077346384442,
+        "peak_foot_vertical_n": 22.11917407882444,
+        "torque_rms_nm": 0.6800018481304667,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.702480158474128,
+        "positive_joint_work_per_meter_j": 14.122482927394447,
+        "contact_frames_by_leg": [
+          1174,
+          1319,
+          1563,
+          1419
+        ]
+      },
+      "0.25": {
+        "min_height_m": 0.20995065108099656,
+        "travel_m": 0.7247136582723309,
+        "robot_mass_kg": 2.4996109805071884,
+        "mean_vertical_to_weight": 1.0096997350145678,
+        "peak_foot_vertical_n": 22.131747072530285,
+        "torque_rms_nm": 0.6817766028116954,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.664499705070451,
+        "positive_joint_work_per_meter_j": 14.188703331722094,
+        "contact_frames_by_leg": [
+          1176,
+          1313,
+          1566,
+          1413
+        ]
+      },
+      "0.5": {
+        "min_height_m": 0.21001310669662843,
+        "travel_m": 0.7297123239717637,
+        "robot_mass_kg": 2.4996109805071884,
+        "mean_vertical_to_weight": 1.0097923393945596,
+        "peak_foot_vertical_n": 22.417638875644023,
+        "torque_rms_nm": 0.6807317417717884,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.809346592900736,
+        "positive_joint_work_per_meter_j": 14.283221556607694,
+        "contact_frames_by_leg": [
+          1180,
+          1321,
+          1559,
+          1417
+        ]
+      }
+    },
+    "positive_joint_work_per_meter_j": {
+      "relative_change": [
+        -0.001926757676503854,
+        0.005808992689575021,
+        5.854608118083249e-05,
+        0.0003637949362353954,
+        0.0016867537379028352
+      ],
+      "mean": 0.001198265953678046,
+      "std": 0.0028835090299999112,
+      "measurable": false
+    },
+    "peak_foot_vertical_n": {
+      "relative_change": [
+        0.0012737903577484389,
+        -0.0015363667039126616,
+        0.0023100503999842203,
+        0.00017843394181848993,
+        0.0018371388222115925
+      ],
+      "mean": 0.000812609363570016,
+      "std": 0.0015349711080109257,
+      "measurable": false
+    }
+  },
+  "topology-volumetric": {
+    "mass_delta_g_per_leg": -0.07305079093578026,
+    "by_offset_mm": {
+      "-0.5": {
+        "min_height_m": 0.2098031573911807,
+        "travel_m": 0.7310307746143083,
+        "robot_mass_kg": 2.499707106836257,
+        "mean_vertical_to_weight": 1.0090379853790399,
+        "peak_foot_vertical_n": 22.100491354271504,
+        "torque_rms_nm": 0.6804946501497753,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.720924427276293,
+        "positive_joint_work_per_meter_j": 14.161850790291298,
+        "contact_frames_by_leg": [
+          1178,
+          1321,
+          1567,
+          1410
+        ]
+      },
+      "-0.25": {
+        "min_height_m": 0.20993482923138246,
+        "travel_m": 0.7298990875964633,
+        "robot_mass_kg": 2.499707106836257,
+        "mean_vertical_to_weight": 1.009945447512176,
+        "peak_foot_vertical_n": 22.0986480261512,
+        "torque_rms_nm": 0.6805042046796773,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.682246309097733,
+        "positive_joint_work_per_meter_j": 14.122687938522969,
+        "contact_frames_by_leg": [
+          1176,
+          1315,
+          1566,
+          1419
+        ]
+      },
+      "0.0": {
+        "min_height_m": 0.2100205211790056,
+        "travel_m": 0.7292876369588923,
+        "robot_mass_kg": 2.499707106836257,
+        "mean_vertical_to_weight": 1.0098743495790945,
+        "peak_foot_vertical_n": 22.119967117118563,
+        "torque_rms_nm": 0.680228466753141,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.682843739898733,
+        "positive_joint_work_per_meter_j": 14.129834520302085,
+        "contact_frames_by_leg": [
+          1173,
+          1318,
+          1569,
+          1413
+        ]
+      },
+      "0.25": {
+        "min_height_m": 0.2099484806110767,
+        "travel_m": 0.7283507199120819,
+        "robot_mass_kg": 2.499707106836257,
+        "mean_vertical_to_weight": 1.0097613886922785,
+        "peak_foot_vertical_n": 22.12465950323435,
+        "torque_rms_nm": 0.681759831429888,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.692035495700202,
+        "positive_joint_work_per_meter_j": 14.153586291635056,
+        "contact_frames_by_leg": [
+          1171,
+          1321,
+          1572,
+          1416
+        ]
+      },
+      "0.5": {
+        "min_height_m": 0.21018547627149958,
+        "travel_m": 0.7311528496055142,
+        "robot_mass_kg": 2.499707106836257,
+        "mean_vertical_to_weight": 1.0098015663223607,
+        "peak_foot_vertical_n": 22.35868904567353,
+        "torque_rms_nm": 0.6802195062035293,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.78219502289873,
+        "positive_joint_work_per_meter_j": 14.213904831448017,
+        "contact_frames_by_leg": [
+          1179,
+          1319,
+          1564,
+          1412
+        ]
+      }
+    },
+    "positive_joint_work_per_meter_j": {
+      "relative_change": [
+        0.0006147080435017216,
+        -0.00013959042742639483,
+        0.0005791360760416531,
+        -0.0021121054097713587,
+        -0.0031744496768700836
+      ],
+      "mean": -0.0008464602789048925,
+      "std": 0.0017094147430403628,
+      "measurable": false
+    },
+    "peak_foot_vertical_n": {
+      "relative_change": [
+        0.0013106535896263427,
+        -8.084434831567844e-05,
+        0.0023459862016428357,
+        -0.00014186765640744614,
+        -0.0007973102970425527
+      ],
+      "mean": 0.0005273234979007002,
+      "std": 0.0012741153483365488,
+      "measurable": false
+    }
+  },
+  "topology-open-span-organic-45": {
+    "mass_delta_g_per_leg": -0.600770895581932,
+    "by_offset_mm": {
+      "-0.5": {
+        "min_height_m": 0.20966852170147218,
+        "travel_m": 0.731602358509407,
+        "robot_mass_kg": 2.4975962264176714,
+        "mean_vertical_to_weight": 1.0092173053651163,
+        "peak_foot_vertical_n": 22.032212104902186,
+        "torque_rms_nm": 0.6800099474875293,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.715847294455296,
+        "positive_joint_work_per_meter_j": 14.147071008193924,
+        "contact_frames_by_leg": [
+          1181,
+          1321,
+          1565,
+          1413
+        ]
+      },
+      "-0.25": {
+        "min_height_m": 0.20997732889195755,
+        "travel_m": 0.7255787927069668,
+        "robot_mass_kg": 2.4975962264176714,
+        "mean_vertical_to_weight": 1.0095404550333533,
+        "peak_foot_vertical_n": 22.114440502408133,
+        "torque_rms_nm": 0.6817088649546441,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.653296956447623,
+        "positive_joint_work_per_meter_j": 14.169327736279637,
+        "contact_frames_by_leg": [
+          1180,
+          1314,
+          1573,
+          1414
+        ]
+      },
+      "0.0": {
+        "min_height_m": 0.21005799502024922,
+        "travel_m": 0.7276540495790913,
+        "robot_mass_kg": 2.4975962264176714,
+        "mean_vertical_to_weight": 1.0095376725884246,
+        "peak_foot_vertical_n": 22.087261212775342,
+        "torque_rms_nm": 0.6810963539395862,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.67300978576224,
+        "positive_joint_work_per_meter_j": 14.148775044504998,
+        "contact_frames_by_leg": [
+          1176,
+          1319,
+          1571,
+          1410
+        ]
+      },
+      "0.25": {
+        "min_height_m": 0.21002152474392952,
+        "travel_m": 0.7298791392785681,
+        "robot_mass_kg": 2.4975962264176714,
+        "mean_vertical_to_weight": 1.009740695501648,
+        "peak_foot_vertical_n": 22.100855217683193,
+        "torque_rms_nm": 0.6791957293903392,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.678036036682046,
+        "positive_joint_work_per_meter_j": 14.10125514367142,
+        "contact_frames_by_leg": [
+          1173,
+          1317,
+          1564,
+          1420
+        ]
+      },
+      "0.5": {
+        "min_height_m": 0.21009237908498504,
+        "travel_m": 0.7298294372203022,
+        "robot_mass_kg": 2.4975962264176714,
+        "mean_vertical_to_weight": 1.009837763905869,
+        "peak_foot_vertical_n": 22.322455455222283,
+        "torque_rms_nm": 0.6800477072086442,
+        "max_joint_command_nm": 1.8,
+        "positive_joint_work_j": 9.751195978745569,
+        "positive_joint_work_per_meter_j": 14.195768968102515,
+        "contact_frames_by_leg": [
+          1177,
+          1324,
+          1565,
+          1419
+        ]
+      }
+    },
+    "positive_joint_work_per_meter_j": {
+      "relative_change": [
+        -0.0004295669998738427,
+        0.003162421731332854,
+        0.0019203756579027065,
+        -0.005801673409493557,
+        -0.004446323393089702
+      ],
+      "mean": -0.0011189532826443084,
+      "std": 0.0039064755696251036,
+      "measurable": false
+    },
+    "peak_foot_vertical_n": {
+      "relative_change": [
+        -0.001782885767334097,
+        0.0006337332813111107,
+        0.0008639481963443885,
+        -0.0012176314885908868,
+        -0.0024165779098495044
+      ],
+      "mean": -0.0007838827376237978,
+      "std": 0.00146431046245565,
+      "measurable": false
+    }
+  }
+}
