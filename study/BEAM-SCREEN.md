@@ -1,4 +1,4 @@
-# Solo lower leg bending study
+# Solo lower leg beam screen
 
 The design sweep evaluates the published solid, then bores at CAD stations
 X = 28, 36, and 44 mm. Each station covers diameters from 0.5 to 10 mm in
@@ -22,7 +22,7 @@ X = 28, 36, and 44 mm. Each station covers diameters from 0.5 to 10 mm in
   up to 0.5 mm. Stiffness is `1/C` and deflection is `F C`.
 - Rank by lower mass and higher bending stiffness. The frontier excludes
   designs dominated in both objectives, with a 1 μg mass tie tolerance.
-  The studio picks the lightest frontier design meeting the stiffness floor.
+  The screen picks the lightest frontier design meeting the stiffness floor.
 
 ## Local results
 
@@ -36,13 +36,13 @@ There are 21 nondominated options out of 61 tested. The 99.5% choice saves
 0.158 g (0.87%). Refining integration intervals from 0.5 mm to 0.125 mm
 changed all results by at most 0.00154% in relative stiffness and preserved
 that choice. The translated rectangular cantilever agrees with the analytic
-solution. Use `npm run verify` to reproduce both checks.
+solution. Use `npm test` to reproduce both checks.
 
 The model estimates global bending in one load direction. Local stress,
 joint contact, shear, print anisotropy, strength, fatigue and impact require
 additional modeling and measurements. Numerical refinement measures
 integration sensitivity within this beam model.
 
-The [gait and 3D FEA follow-up](../study/README.md) retested the 8.5 mm
+The [gait and 3D FEA follow-up](README.md) retested the 8.5 mm
 candidate. It retained 99.11–99.29% of source bending stiffness on the
 two 3D grids, below the 99.5% screening target.

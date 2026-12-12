@@ -78,7 +78,7 @@ The intersected meshes, masks, six-mode responses, replay histories, and
 `solo12-gait-topology.stl`, `solo12-gait-topology-matched.stl`, and
 `solo12-gait-topology-trimmed.stl`.
 The source part is BSD 3-Clause. The notice is in
-[studio/public/parts/LICENSE](../studio/public/parts/LICENSE).
+[parts/LICENSE](../parts/LICENSE).
 
 The 3D analysis is linear and quasi-static. The earlier peak source-gait
 case predicted displacements of about 16% of the leg span. This experiment

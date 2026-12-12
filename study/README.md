@@ -1,6 +1,6 @@
 # Solo12 gait-to-FEA validation
 
-This study compares the published lower leg v3 with the studio's 8.5 mm bore
+This study compares the published lower leg v3 with the [beam screen's](BEAM-SCREEN.md) 8.5 mm bore
 at CAD X = 44 mm. It uses a published **simulated** Solo12 trot and compares
 the two solids under identical contact wrenches before rerunning the gait
 with the edited mass, center of mass, and inertia.
@@ -8,7 +8,7 @@ with the edited mass, center of mass, and inertia.
 ## Decision
 
 Keep the source design for this load case. The bore removes **0.158 g**
-per leg (0.87%). It falls short of the studio's **99.5%** stiffness
+per leg (0.87%). It falls short of the screen's **99.5%** stiffness
 target on both 3D grids.
 
 | Grid | Source stiffness in CAD Z | Bore stiffness in CAD Z | Retained |
@@ -49,7 +49,7 @@ now requires an exactly zero edit to reproduce the source replay.
 Run from the repository root with Node.js and Python 3.14.
 
 ```sh
-npm --prefix studio ci
+npm ci
 uv venv --python 3.14 .venv-gait
 uv pip install --python .venv-gait/bin/python -r study/requirements.txt
 PATH="$PWD/.venv-gait/bin:$PATH" sh study/run.sh

@@ -1,10 +1,10 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import Module from '../studio/node_modules/manifold-3d/manifold.js';
-import { editBore, readSourceSTL } from '../studio/src/solid.js';
+import Module from 'manifold-3d';
+import { editBore, readSourceSTL } from './lib/solid.js';
 
 const output = new URL('../out/gait-fea/', import.meta.url);
 await mkdir(output, { recursive: true });
-const bytes = await readFile(new URL('../studio/public/parts/lower-leg-v3.stl', import.meta.url));
+const bytes = await readFile(new URL('../parts/lower-leg-v3.stl', import.meta.url));
 const engine = await Module();
 engine.setup();
 const original = new engine.Manifold(new engine.Mesh(readSourceSTL(new Uint8Array(bytes).buffer)));

@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import Module from '../studio/node_modules/manifold-3d/manifold.js';
-import { encodeSTL } from '../studio/generation/stl.js';
+import Module from 'manifold-3d';
+import { encodeSTL } from './lib/stl.js';
 
 const output = new URL('../out/gait-fea/', import.meta.url);
 const source = JSON.parse(await readFile(new URL('source.json', output)));

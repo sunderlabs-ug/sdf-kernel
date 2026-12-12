@@ -25,7 +25,7 @@ local contact, or fatigue.
 ## Reproduce the published pair
 
 Run from the repository root with the study Python dependencies and
-Studio's Node dependencies installed.
+the Node dependencies installed (`npm ci` at the root).
 
 ```sh
 node study/export_structures.mjs bracket source 40

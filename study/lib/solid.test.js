@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import Module from 'manifold-3d';
-import { BORE_SEGMENTS, editBore, readSourceSTL } from '../src/solid.js';
+import { BORE_SEGMENTS, editBore, readSourceSTL } from './solid.js';
 
 function signedVolume({ positions, indices }) {
   let sum = 0;
@@ -18,7 +18,7 @@ function signedVolume({ positions, indices }) {
 }
 
 test('the pinned Solo lower leg is closed and the bore removes the expected volume', async () => {
-  const bytes = await readFile(new URL('../public/parts/lower-leg-v3.stl', import.meta.url));
+  const bytes = await readFile(new URL('../../parts/lower-leg-v3.stl', import.meta.url));
   const source = readSourceSTL(new Uint8Array(bytes).buffer);
   const engine = await Module();
   engine.setup();

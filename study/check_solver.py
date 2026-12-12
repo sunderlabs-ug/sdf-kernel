@@ -32,7 +32,7 @@ def check_bar():
 def check_removed_material():
     mass, center, inertia = removed_material()
     if abs(mass * 1000 - 0.15821) > 0.0001 or abs(center[0] * 1000 - 44) > 0.05:
-        raise ValueError("Removed material misses the approved studio variant.")
+        raise ValueError("Removed material misses the beam-screen choice.")
     print(f"Removed PA12 {mass * 1000:.6f} g at {center * 1000} mm.")
     print(f"Removed centroidal moments {np.linalg.eigvalsh(inertia)} kg m².")
 

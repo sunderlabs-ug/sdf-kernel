@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import Module from 'manifold-3d';
-import { BORE_STATIONS, editBore, readSourceSTL } from '../src/solid.js';
-import { sectionMoments } from '../src/sections.js';
-import { assessDesign, bendingResponse } from '../src/structure.js';
-import { DESIGN_COUNT, evaluateSweep, tradeoffFront } from '../src/tradeoff.js';
+import { BORE_STATIONS, editBore, readSourceSTL } from './solid.js';
+import { sectionMoments } from './sections.js';
+import { assessDesign, bendingResponse } from './structure.js';
+import { DESIGN_COUNT, evaluateSweep, tradeoffFront } from './tradeoff.js';
 
 const engine = await Module();
 engine.setup();
@@ -34,7 +34,7 @@ test('translated rectangular cantilever matches exact section properties and def
 });
 
 test('the Solo sweep keeps its 99.5% stiffness choice with finer section integration', async (t) => {
-  const bytes = await readFile(new URL('../public/parts/lower-leg-v3.stl', import.meta.url));
+  const bytes = await readFile(new URL('../../parts/lower-leg-v3.stl', import.meta.url));
   const part = new engine.Manifold(new engine.Mesh(readSourceSTL(new Uint8Array(bytes).buffer)));
   try {
     const { source, designs } = evaluateSweep(engine.Manifold, part);

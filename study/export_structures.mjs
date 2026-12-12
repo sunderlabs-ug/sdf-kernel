@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import Module from '../studio/node_modules/manifold-3d/manifold.js';
-import { encodeSTL } from '../studio/generation/stl.js';
+import Module from 'manifold-3d';
+import { encodeSTL } from './lib/stl.js';
 
 const output = new URL('../out/structures/', import.meta.url);
 await mkdir(output, { recursive: true });

@@ -1,0 +1,12 @@
+{
+  "name": "sdf-kernel-study",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test study/lib/*.test.js"
+  },
+  "dependencies": {
+    "manifold-3d": "3.5.5"
+  }
+}
