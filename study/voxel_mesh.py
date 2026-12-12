@@ -7,7 +7,7 @@ from scipy.ndimage import label
 
 from geometry import ROOT, is_volumetric_layout, read_geometry, read_stl, study_variant
 
-STEPS = {"coarse": 0.75, "fine": 0.5}
+STEPS = {"coarse": 0.75, "fine": 0.5, "0p375": 0.375}
 CORNERS = np.array([
     [0, 0, 0], [0, 1, 0], [1, 0, 0], [0, 0, 1],
     [1, 1, 0], [0, 1, 1], [1, 0, 1], [1, 1, 1],

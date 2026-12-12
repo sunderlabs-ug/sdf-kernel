@@ -9,6 +9,7 @@ import numpy as np
 from elasticity import FOOT, MOMENT_SCALE, setup, von_mises
 from gait_constants import LEGS, WARMUP
 from geometry import ROOT, study_variant
+from voxel_mesh import STEPS
 
 
 def peak_cases(loads):
@@ -89,7 +90,7 @@ def solve(name, resolution, clamp_z):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("name", type=study_variant)
-    parser.add_argument("resolution", choices=["coarse", "fine"])
+    parser.add_argument("resolution", choices=STEPS)
     parser.add_argument("--clamp-z", default=9.0, type=float)
     args = parser.parse_args()
     start = time.perf_counter()
