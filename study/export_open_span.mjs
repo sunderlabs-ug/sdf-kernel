@@ -8,6 +8,8 @@ const engine = await Module();
 engine.setup();
 
 const organic = process.argv.includes('--organic');
+// --control warps the uncut source: the depth-only control for each depth gain.
+const control = process.argv.includes('--control');
 const stations = organic ? [22, 34, 47, 62, 75, 93, 106, 122] : [23, 33, 46, 60, 74, 88, 102, 116];
 const halfWeb = x => Math.max(1.25, 8 - 0.061 * x);
 const smoothstep = t => {
@@ -63,11 +65,11 @@ try {
   if (skeleton.status() !== 'NoError' || newOpenings !== cutters.length) {
     throw new Error(`Expected ${cutters.length} openings, got ${newOpenings} (${skeleton.status()}).`);
   }
-  for (const input of process.argv.slice(2).filter(arg => arg !== '--organic')) {
+  for (const input of process.argv.slice(2).filter(arg => !arg.startsWith('--'))) {
     const depth = Number(input);
     if (!Number.isInteger(depth) || depth < 0 || depth > 160) throw new Error('Depth gain must use per-mille units.');
-    const variant = `topology-open-span-${organic ? 'organic-' : ''}${depth}`;
-    const warped = refined.warp(vertex => {
+    const variant = `topology-open-span-${control ? 'control-' : ''}${organic ? 'organic-' : ''}${depth}`;
+    const warped = (control ? original : refined).warp(vertex => {
       const x = vertex[0];
       const blend = smoothstep((x - 15) / 14) * smoothstep((144 - x) / 30);
       // Help the knee-side span carry bending and taper back into the stock mounts.
@@ -83,13 +85,20 @@ try {
     const pieces = edited.decompose();
     const count = pieces.length;
     for (const piece of pieces) piece.delete();
-    if (edited.status() !== 'NoError' || count !== 1 || edited.genus() !== skeleton.genus()) {
+    if (edited.status() !== 'NoError' || count !== 1 || edited.genus() !== (control ? original : skeleton).genus()) {
       throw new Error(`Invalid edited solid: ${variant}`);
     }
     const mesh = edited.getMesh();
     const stl = encodeSTL(mesh.vertProperties, mesh.triVerts, 'Solo12 open truss span, dimensions in mm');
     const volume = edited.volume();
-    const record = { volume, newOpenings, peakDepthGain: depth / 1000, removedVolumeMm3: source.volume - volume };
+    const outside = edited.subtract(original);
+    // Material outside the source solid: zero means the design stays in the original envelope.
+    const addedVolumeMm3 = outside.volume();
+    outside.delete();
+    const record = {
+      volume, newOpenings: control ? 0 : newOpenings, peakDepthGain: depth / 1000,
+      removedVolumeMm3: source.volume - volume, addedVolumeMm3,
+    };
     await writeFile(new URL(`${variant}.json`, output), JSON.stringify(record, null, 2) + '\n');
     await writeFile(new URL(`solo12-gait-${variant}.stl`, output), stl);
     edited.delete();
