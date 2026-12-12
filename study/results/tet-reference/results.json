@@ -1,0 +1,180 @@
+{
+  "material": {
+    "E_mpa": 1650.0,
+    "nu": 0.39
+  },
+  "clamp_z_mm": 9.0,
+  "source_levels": [
+    {
+      "variant": "source",
+      "size_mm": 2.0,
+      "tetrahedra": 19454,
+      "vertices": 5764,
+      "dofs": 107835,
+      "volume_error": -0.00040940727707239333,
+      "clamp_facets": 496,
+      "foot_facets": 364,
+      "foot_area_mm2": 432.2581313368041,
+      "residual": 3.054627853607625e-08,
+      "reaction_balance_error": 1.3700379888737538e-09,
+      "reciprocity_error": 7.346766157206739e-11,
+      "cg_iterations": [],
+      "diagonal_stiffness": [
+        561.8506256325395,
+        3.2108855838588646,
+        0.47637956160936185,
+        0.16030797703420008,
+        0.2952767499444657,
+        1.0374259901570633
+      ],
+      "pure_cad_Z_stiffness_n_per_mm": 0.47637956160936185,
+      "geometry_sha256": "cc4aad74f8d157afbea9e2316b5a30edff92970ce4557551fb1a75118dfa21f2",
+      "wall_s": 7.535329584032297,
+      "peak_rss_gb": 2.386871337890625
+    },
+    {
+      "variant": "source",
+      "size_mm": 1.414,
+      "tetrahedra": 45071,
+      "vertices": 11955,
+      "dofs": 233760,
+      "volume_error": -0.00039055298979084885,
+      "clamp_facets": 985,
+      "foot_facets": 697,
+      "foot_area_mm2": 434.9460114049434,
+      "residual": 4.0733426109561794e-08,
+      "reaction_balance_error": 5.581826199393775e-10,
+      "reciprocity_error": 7.461827004527669e-11,
+      "cg_iterations": [
+        132,
+        144,
+        151,
+        141,
+        141,
+        137
+      ],
+      "diagonal_stiffness": [
+        557.4273356585072,
+        3.2222406132559676,
+        0.4882052548007762,
+        0.1515098284299627,
+        0.302291007952832,
+        1.0414386662396513
+      ],
+      "pure_cad_Z_stiffness_n_per_mm": 0.4882052548007762,
+      "geometry_sha256": "cc4aad74f8d157afbea9e2316b5a30edff92970ce4557551fb1a75118dfa21f2",
+      "wall_s": 81.41516879200935,
+      "peak_rss_gb": 2.4708709716796875
+    },
+    {
+      "variant": "source",
+      "size_mm": 1.0,
+      "tetrahedra": 108567,
+      "vertices": 25813,
+      "dofs": 529410,
+      "volume_error": -0.0002974792317198549,
+      "clamp_facets": 1750,
+      "foot_facets": 1289,
+      "foot_area_mm2": 434.27682093475585,
+      "residual": 6.621765860860747e-08,
+      "reaction_balance_error": 1.0322167565135487e-09,
+      "reciprocity_error": 1.1325730950870674e-10,
+      "cg_iterations": [
+        125,
+        137,
+        147,
+        138,
+        134,
+        132
+      ],
+      "diagonal_stiffness": [
+        555.5166127694882,
+        3.2267572738835195,
+        0.4935837799979535,
+        0.14754028041217448,
+        0.3054707035839486,
+        1.0432057501355734
+      ],
+      "pure_cad_Z_stiffness_n_per_mm": 0.4935837799979535,
+      "geometry_sha256": "cc4aad74f8d157afbea9e2316b5a30edff92970ce4557551fb1a75118dfa21f2",
+      "wall_s": 204.89539445901755,
+      "peak_rss_gb": 5.0501861572265625
+    },
+    {
+      "variant": "source",
+      "size_mm": 0.707,
+      "tetrahedra": 282290,
+      "vertices": 61301,
+      "dofs": 1308123,
+      "volume_error": -0.0001401144176497171,
+      "clamp_facets": 3472,
+      "foot_facets": 2518,
+      "foot_area_mm2": 434.37952776222517,
+      "residual": 1.0011495575499411e-07,
+      "reaction_balance_error": 1.0402509430686888e-09,
+      "reciprocity_error": 8.57278238930368e-11,
+      "cg_iterations": [
+        119,
+        129,
+        135,
+        129,
+        126,
+        123
+      ],
+      "diagonal_stiffness": [
+        556.3940562933883,
+        3.241912581304704,
+        0.4968340089727309,
+        0.1453015320110524,
+        0.3075696005145992,
+        1.0450639167826374
+      ],
+      "pure_cad_Z_stiffness_n_per_mm": 0.4968340089727309,
+      "geometry_sha256": "cc4aad74f8d157afbea9e2316b5a30edff92970ce4557551fb1a75118dfa21f2",
+      "wall_s": 522.8972904169932,
+      "peak_rss_gb": 6.0634613037109375
+    }
+  ],
+  "source_cad_z": {
+    "observed_order": 1.4539721407584645,
+    "richardson_n_per_mm": 0.5017975982876479,
+    "finest_pair_change": 0.006584959041382676,
+    "passes_1_percent": true
+  },
+  "retention": {
+    "candidate": {
+      "levels": [
+        {
+          "size_mm": 1.414,
+          "tetrahedra": 46042,
+          "dofs": 238344,
+          "geometry_sha256": "d94335a0580edba10ddc29bbf3883839684da5cfa08aa24dd0d993950fe0196c",
+          "retained": {
+            "Fx": 0.9851996949621233,
+            "Fy": 1.0048753718511008,
+            "Fz": 0.9992633377986375,
+            "Mx": 0.9930820326369628,
+            "My": 1.0022340862517618,
+            "Mz": 1.003864571428401
+          }
+        },
+        {
+          "size_mm": 1.0,
+          "tetrahedra": 111264,
+          "dofs": 543297,
+          "geometry_sha256": "d94335a0580edba10ddc29bbf3883839684da5cfa08aa24dd0d993950fe0196c",
+          "retained": {
+            "Fx": 0.9835448806504616,
+            "Fy": 1.0027216230054896,
+            "Fz": 0.9970196749486938,
+            "Mx": 0.9916398341545956,
+            "My": 0.999965711363258,
+            "Mz": 1.0017486583170003
+          }
+        }
+      ],
+      "finest_pair_max_change_pp": 0.22683748885038435,
+      "passes_0_25_pp": true
+    }
+  }
+}
