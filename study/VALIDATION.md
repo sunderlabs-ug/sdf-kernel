@@ -64,7 +64,7 @@ load sets.
 
 ## Design comparison in six directions
 
-`study/compare_designs.py` solves the six unit foot wrenches for each design on
+[Recorded results](results/design-comparison/). `study/compare_designs.py` solves the six unit foot wrenches for each design on
 matched voxel grids, with fixture cells checked identical to the source. It
 reports stiffness retained per direction (force along the leg X, in-plane Y,
 lateral Z; torsion about X; bending moments about Y and Z), mean elastic work
