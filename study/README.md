@@ -30,12 +30,19 @@ linear predictions unsuitable as absolute strength or deflection limits.
 The uniform-bar benchmark differed from its closed-form bending solution
 by 0.514%. The leg solves passed residual, balance and reciprocity checks.
 
-In the two matched default replays, peak vertical foot force was 22.07 N
-with the source and 36.39 N with the candidate. Positive joint work per
-metre was 14.12 and 17.91 J/m, respectively. The candidate used 26.8–26.9%
-more work per metre in the three starting-height pairs. This is specific to
-the fixed controller, contact model and one published trajectory. The data
-do not demonstrate a real-robot efficiency penalty.
+In the matched default replays, peak vertical foot force was 22.07 N
+with the source and 22.12 N with the candidate. Positive joint work per
+metre was 14.122 and 14.160 J/m. Across five starting heights
+(−0.5 to +0.5 mm) the candidate changes work per metre by −0.002% ± 0.244%,
+which is within the replay's own height sensitivity. The bore has no
+measurable effect on this simulated gait. The data do not address
+real-robot efficiency.
+
+Before 12 December 2026 this section reported 36.39 N and 26.8–26.9% more
+work for the candidate. That was a bug: editing inertial frames on the
+compiled MuJoCo model left the collision bounding volumes stale, and the
+left feet stopped generating floor contacts. `study/check_gait_edit.py`
+now requires an exactly zero edit to reproduce the source replay.
 
 ## Reproduce
 
@@ -74,11 +81,16 @@ wrenches, displacement, stress statistics, and solver diagnostics.
   identifies the foot ring and the 160 mm center spacing. The simulated
   foot center sets the lateral registration of the bare CAD part. Mirrored
   right legs use the corresponding axial-vector transformation for moments.
-- Subtract only the PA12 removed by the bore from all four simulated link
-  assemblies. Retain the upstream contact geometry and all other assembly
-  mass. The closed-surface integrals determine mass, center and the full
-  inertia tensor, with parallel-axis shifts before subtraction. Replay the
-  same controller and plan at the default initial height and at ±0.5 mm.
+- Add the signed difference between edited and source PA12 (mass, first
+  moment and inertia about the CAD origin) to all four simulated link
+  assemblies. This also covers designs that add material. Retain the
+  upstream contact geometry and all other assembly mass. The closed-surface
+  integrals determine the moments. Edit the model specification and
+  recompile, so collision bounding volumes follow the new inertial frame.
+  Replay the same controller and plan at the default initial height and at
+  ±0.5 mm. `python study/replay.py VARIANT ...` repeats this at five
+  heights and flags a change as measurable only if its mean exceeds three
+  standard deviations across heights.
   Positive joint mechanical work per metre measures this simulated replay,
   with no electrical loss model.
 

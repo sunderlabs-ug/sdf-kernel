@@ -20,12 +20,16 @@ screen on both grids after returning 2.25 mm at the knee-side end of
 the cut to solid material.
 
 Both findings depend on the nominal PA12 model and the specific contact
-history. At three paired starting heights, the mass-matched layout
-changes positive joint work per metre by −2.01% to +0.56% versus the
-source, with a mixed sign. Peak vertical force rises from roughly
-22 N to 33–35 N. The trimmed layout increases work per metre by
-23–32% on the same rigid-body replay. No candidate shows a robust
-system-level improvement sufficient to replace the source leg.
+history. Across five starting heights, no layout changes positive joint
+work per metre or peak vertical foot force measurably: every mean change
+is below 0.13%, inside the replay's own height sensitivity (standard
+deviation 0.17–0.39%). The curved-rib span, which saves 0.60 g per leg,
+changes work by −0.11% ± 0.39%. No candidate shows a system-level
+improvement sufficient to replace the source leg.
+
+Replay figures published before 12 December 2026 (peak force 33–35 N,
+trimmed layout +23–32% work) came from a bug in the mass edit and are
+withdrawn. See [the gait study](README.md).
 
 ## Search
 
