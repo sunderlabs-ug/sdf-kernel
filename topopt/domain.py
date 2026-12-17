@@ -125,3 +125,44 @@ class Problem:
         solid = (self.solid(c) <= 0) & ~void
         active = ((self.domain(c) <= 0) | solid) & ~void
         return active, active & ~solid, solid
+
+
+class Resolved:
+    """Compact active grid and actual nodal data, independent of solver state."""
+
+    def __init__(self, problem):
+        from .voxel import CORNERS
+
+        self.problem = problem
+        self.active, self.design, self.solid = problem.masks()
+        elements = np.argwhere(self.active)
+        node_shape = np.array(problem.shape) + 1
+        corner_ids = np.ravel_multi_index((elements[:, None, :] + CORNERS).transpose(2, 0, 1), node_shape)
+        used, local = np.unique(corner_ids, return_inverse=True)
+        local = local.reshape(-1, 8)
+        h = problem.voxel_mm
+        self.cells = local.astype(np.int32)
+        self.indices = np.column_stack(np.unravel_index(used, node_shape)).astype(np.int32)
+        self.xyz = np.asarray(problem.origin) + h * self.indices
+        self.ndof = 3 * len(used)
+        solid_nodes = np.zeros(len(used), bool)
+        solid_nodes[local[self.solid[tuple(elements.T)]].ravel()] = True
+        fixed = solid_nodes & (problem.fixed(self.xyz) <= 0)
+        if not fixed.any():
+            raise ValueError(f"{problem.name}: no passive-solid nodes in the fixed region.")
+        self.free_nodes = ~fixed
+        self.free = np.flatnonzero(np.repeat(self.free_nodes, 3))
+        self.loads, self.case_names = self._loads(solid_nodes)
+
+    def _loads(self, solid_nodes):
+        names, columns = [], []
+        for name, components in self.problem.load_cases.items():
+            column = np.zeros((len(self.xyz), 3))
+            for load in components:
+                nodes = np.flatnonzero(solid_nodes & (load.region(self.xyz) <= 0))
+                if not len(nodes):
+                    raise ValueError(f"{self.problem.name}/{name}: load patch has no passive-solid nodes.")
+                column[nodes] += load.nodal(self.xyz[nodes])
+            names.append(name)
+            columns.append(column.ravel())
+        return np.column_stack(columns), names

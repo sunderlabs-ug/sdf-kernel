@@ -42,9 +42,8 @@ def solve_mesh(points, cells, step, source, clamp_z, station=44):
     work = np.einsum("...i,ij,...j->...", loads, compliance, loads)
     cases = peak_cases(source)
     cases["peak_elastic_work"] = np.unravel_index(work.argmax(), work.shape)
-    corners = basis.mesh.p.T[basis.mesh.t.T]
-    volume = np.full(len(corners), step ** 3)
-    x, y, _ = corners.mean(axis=1).T
+    volume = np.full(len(cells), step ** 3)
+    x, y = (points[cells[:, 0], :2] + 0.5 * step).T
     span = (x > 18) & (x < 140)
     bore = (np.abs(x - station) < 8) & (np.abs(y) < 8)
     report = {}

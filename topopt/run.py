@@ -1,7 +1,7 @@
 """Optimise one demo and verify the thresholded design.
 
 Usage (repository root): python -m topopt.run PROBLEM [--max-iter N]
-Writes out/topopt/PROBLEM.{npz,json} and PROBLEM-field.{f32,json} for
+Writes out/topopt/PROBLEM.{npy,npz,json} and PROBLEM-field.{f32,json} for
 topopt/export_stl.mjs. --field-only rewrites the field from a finished run.
 """
 
@@ -15,6 +15,8 @@ from pathlib import Path
 import numpy as np
 from scipy import ndimage
 
+from topopt.domain import Resolved
+from topopt.evidence import EvidenceError, canonical, definition, digest, estimate_bytes, read_saved
 from topopt.problems import PROBLEMS
 from topopt.simp import E_MIN, evaluate, optimize
 
@@ -26,7 +28,7 @@ def peak_rss_gb():
     return rss / 2**30 if sys.platform == "darwin" else rss / 2**20
 
 
-def export_field(problem, rho, active, beta):
+def export_field(problem, rho, active, beta, revision):
     """Voxel-centre field, positive inside: the filtered density minus one half.
 
     Inverting the tanh projection (eta = 0.5) recovers the smooth filtered field,
@@ -46,16 +48,28 @@ def export_field(problem, rho, active, beta):
     inner = tuple(slice(1, -1) for _ in field.shape)
     field = np.pad(np.clip(field[inner], -0.5, 0.5), 1, constant_values=-0.5)  # ends at the grid faces
     field.astype("<f4").ravel(order="F").tofile(OUT / f"{problem.name}-field.f32")
-    header = {"shape": list(field.shape), "origin": origin.tolist(), "voxel_mm": h,
+    header = {"revision": revision, "field_sha256": digest(OUT / f"{problem.name}-field.f32"),
+              "shape": list(field.shape), "origin": origin.tolist(), "voxel_mm": h,
               "order": "x fastest", "title": f"sdf-kernel topopt: {problem.title}"}
     (OUT / f"{problem.name}-field.json").write_text(json.dumps(header, indent=2) + "\n")
 
 
-def export_saved(name):
-    """Rewrite the mesh field from a finished run's npz and json."""
-    saved = np.load(OUT / f"{name}.npz")
-    beta = json.loads((OUT / f"{name}.json").read_text())["final_beta"]
-    export_field(PROBLEMS[name](), saved["rho"], saved["active"], beta)
+def settings(max_iter):
+    return dict(max_iter=max_iter, beta_every=20, beta_max=16, move=0.2, penal=3.0, rtol=1e-8)
+
+
+def export_saved(name, max_iter=None):
+    report, rho = read_saved(OUT / f"{name}.json")
+    problem = PROBLEMS[name]()
+    try:
+        grid = Resolved(problem)
+    except ValueError as error:
+        raise EvidenceError("stale_revision", problem=name, reason=str(error)) from error
+    iterations = report["definition"]["solver"]["max_iter"] if max_iter is None else max_iter
+    current = canonical(definition(grid, settings(iterations)))
+    if current != report["revision"]:
+        raise EvidenceError("stale_revision", saved=report["revision"], current=current, problem=name)
+    export_field(problem, rho, grid.active, report["final_beta"], current)
 
 
 def enclosed_void_voxels(binary):
@@ -68,7 +82,12 @@ def run(name, max_iter):
     problem = PROBLEMS[name]()
     OUT.mkdir(parents=True, exist_ok=True)
     start = time.perf_counter()
-    model, filt, x, beta, history = optimize(problem, max_iter=max_iter)
+    estimate = estimate_bytes(problem)
+    print(f"Estimated solver memory {estimate / 2**20:.1f} MiB before allocation.", flush=True)
+    config = settings(max_iter)
+    model, filt, x, beta, history = optimize(problem, **config)
+    identity = definition(model.grid, config)
+    revision = canonical(identity)
     compliance, _, rho, u, residual, _ = evaluate(model, filt, x, beta, rtol=1e-8)
     optimised_seconds = time.perf_counter() - start
 
@@ -83,10 +102,13 @@ def run(name, max_iter):
     mass_g = float(binary.sum() * h**3 * problem.material.density_g_cm3 * 1e-3)
     design_mm3 = float(model.design.sum() * h**3)
 
-    np.savez_compressed(OUT / f"{name}.npz", rho=rho.astype(np.float32), binary=binary,
+    np.save(OUT / f"{name}.npy", rho, allow_pickle=False)
+    np.savez_compressed(OUT / f"{name}.npz", revision=revision, beta=beta, rho=rho.astype(np.float32), binary=binary,
                         active=model.active, solid=model.solid, origin=problem.origin, voxel_mm=h)
-    export_field(problem, rho, model.active, beta)
+    export_field(problem, rho, model.active, beta, revision)
     report = {
+        "revision": revision, "definition": identity, "estimated_bytes": estimate,
+        "artifacts": {ext: digest(OUT / f"{name}{ext}") for ext in (".npy", ".npz", "-field.json", "-field.f32")},
         "problem": name, "title": problem.title, "material": vars(problem.material),
         "voxel_mm": h, "grid": list(problem.shape), "design_voxels": int(model.design.sum()),
         "passive_solid_voxels": int(model.solid.sum()), "dofs": model.ndof,
@@ -110,13 +132,21 @@ def run(name, max_iter):
         "history": history,
     }
     (OUT / f"{name}.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({k: v for k, v in report.items() if k != "history"}, indent=2))
+    print(json.dumps({k: v for k, v in report.items() if k not in ("history", "definition")}, indent=2))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("problem", choices=PROBLEMS)
-    parser.add_argument("--max-iter", type=int, default=100)
+    parser.add_argument("--max-iter", type=int)
     parser.add_argument("--field-only", action="store_true", help="re-export the mesh field of a finished run")
     args = parser.parse_args()
-    export_saved(args.problem) if args.field_only else run(args.problem, args.max_iter)
+    if args.max_iter is not None and args.max_iter < 1:
+        parser.error("--max-iter must be positive")
+    try:
+        if args.field_only:
+            export_saved(args.problem, args.max_iter)
+        else:
+            run(args.problem, args.max_iter or 100)
+    except EvidenceError as error:
+        sys.exit(str(error))
