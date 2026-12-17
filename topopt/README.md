@@ -19,8 +19,9 @@ placed by the optimiser.
 ## Method
 
 - **Discretisation.** Trilinear hexahedra on a regular grid, one element per
-  voxel. The 24×24 element matrix comes from scikit-fem (2×2×2 Gauss). Global
-  stiffness is assembled as 3×3 node blocks (BSR).
+  voxel. A native kernel applies the 24×24 element matrix from scikit-fem
+  (2×2×2 Gauss) directly to active elements in 8³ tiles. Eight tile colours
+  keep concurrent scatters disjoint.
 - **Material model.** SIMP, E(ρ) = E·(E_min + (1 − E_min)·ρ³) with
   E_min = 1e-9, isotropic linear elasticity.
 - **Regularisation.** Linear cone density filter (radius 1.5 voxels unless a
@@ -37,31 +38,37 @@ placed by the optimiser.
 - **Load cases.** The objective is the sum of compliances over all cases.
   Forces are shared equally between the nodes of a load region; torques are
   tangential nodal forces whose moments sum to the torque.
-- **Linear solve.** Sparse LU below 60,000 free dofs. Above that, CG
-  preconditioned by smoothed-aggregation AMG (pyamg) on the Jacobi-scaled
-  system, with the six rigid-body modes as near-nullspace, warm-started from
-  the previous iteration's displacements. Relative residual 1e-6 during the
-  optimisation and 1e-8 for every reported number.
+- **Linear solve.** Block PCG advances all load cases together. A geometric
+  multigrid V-cycle uses damped Jacobi, trilinear transfer, local Galerkin
+  operators and a symmetric direct solve at 5,000 free DOFs or fewer.
+  Every solve requires a recomputed relative residual of at most 1e-8 per
+  case. The density filter and its adjoint use a sparse active-voxel matrix.
 - **Verification.** After the last iteration, the design is thresholded at
-  ρ = 0.5. The 0/1 design is solved again from scratch, and its compliance and
+  ρ = 0.5. The 0/1 design is solved again, and its compliance and
   mass are reported next to the optimised values. Each report also counts
   enclosed void voxels: cavities with no path to the outside would trap
   powder or resin.
-- **Meshing.** The filtered density is recovered by inverting the projection.
-  It is masked to the design domain and sharpened with the passive solid and
-  void SDFs, with no smoothing. Manifold's `levelSet` meshes it at one voxel
-  edge length. Islands under half a voxel are dropped and reported; the
-  exporter fails unless one closed solid body remains.
+- **Meshing.** The exporter inverts the projection, masks the filtered density
+  to the design domain and applies the passive solid and void SDFs. Each grid
+  cube splits into six tetrahedra with shared edge crossings. At a threshold
+  tie the sample belongs to the solid. Crossings stay at least 0.1% of the
+  edge length from each endpoint to prevent float32 welding at the corner.
+  Manifold simplifies within 0.001 voxel. The exporter reports dropped shells
+  below half a voxel, requires one solid body and checks the welded float32
+  mesh for closure, winding, vertex connectivity and self-intersection.
 
 ## Running
 
-From the repository root, with numpy, scipy, pyamg and scikit-fem available
-(the `.venv-gait` environment) and `npm install` done for manifold-3d:
+From the repository root with the study environment and `npm ci` installed,
+use Apple Clang on macOS or a C++17 compiler with OpenMP on Linux. The first
+solve compiles the native kernel under `out/voxel`.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python -m topopt.check                      # beam, gradient and volume checks
-python -m topopt.run motor-bracket          # writes out/topopt/motor-bracket.{npz,json}
+python -m unittest topopt.test_gmg topopt.test_evidence
+node --test study/lib/contour.test.js study/lib/stl.test.js
+python -m topopt.run motor-bracket          # writes out/topopt/motor-bracket.{npy,npz,json}
 node topopt/export_stl.mjs motor-bracket    # writes out/topopt/motor-bracket.stl
 uv run --no-project --with matplotlib==3.10.3 --with numpy==2.4.3 \
     python docs/figures/gallery.py          # docs/images/gallery-{light,dark}.png
@@ -73,7 +80,26 @@ mesh field of a finished run without optimising again. Each JSON report holds
 the full iteration history (compliance, volume, greyness, CG iterations,
 residual, time), peak RSS and the verification block.
 
+The run prints a full-envelope memory estimate before allocation. The JSON
+report hashes the resolved problem, settings, code and dependency versions.
+`--field-only` validates the revision and saved density before writing.
+The STL exporter rejects code changes since the solve. The STL header and
+`-stl.json` carry the revision. To verify the saved
+artifacts and inspect the results without solving, use
+
+```python
+from topopt.evidence import inspect_run
+report = inspect_run("out/topopt/motor-bracket.json")
+print(report["revision"], report["verification"])
+```
+
 ## Demos
+
+These are the original assembled-solver results. The matrix-free implementation
+uses the same geometry and load definitions. The previous level-set exporter
+left a four-face edge on the motor bracket after STL welding. The STL volume
+figures below describe those historical exports. Surface connectivity and
+volume can change when marching the native grid.
 
 | Demo | Material | Voxel | Design voxels | Load cases | Volume | Compliance, 0/1 design | Gap to optimised | Mass | STL vs voxels | Time |
 |---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
@@ -84,7 +110,15 @@ residual, time), peak RSS and the verification block.
 
 Compliance is the sum over load cases. "Gap to optimised" compares the
 thresholded 0/1 design with the last grey iterate; a negative gap means the
-crisp part is stiffer. Every exported STL is one closed body.
+crisp part is stiffer.
+
+The 100-iteration motor bracket rerun reproduced the previous matrix-free
+binary design and density field byte for byte. Its binary compliance was
+0.1380004 N·mm with a relative residual of 7.08e-9. The checked export has
+46,384 triangles and volume 26,424.96 mm³, up 0.62% from the prior STL.
+Its genus is 19 versus 11 reported by the previous level-set mesher.
+The compliance applies to the voxel design. The STL needs a separate
+structural check before use.
 
 - **Motor mount bracket.** A NEMA 17 motor on the front face, four M5 pads on
   the base. The design space is two side gussets under a 45° chamfer, with
@@ -129,6 +163,6 @@ crisp part is stiffer. Every exported STL is one closed body.
 - Runs stop at the iteration cap, not on a convergence test: the last
   iterations still move a few voxels by the final move limit. Compliance
   has flattened out by then; the history in each JSON report shows it.
-- Each run uses one CPU core for the linear algebra (threads pinned to 1).
+- The original timings used one CPU core for the linear algebra.
   Wall times are on an Apple M4 Max, with four runs at once on a machine
   shared with other jobs.
