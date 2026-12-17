@@ -23,18 +23,23 @@ meshes to `out/live/` and timings to `out/live-benchmark.json`.
 
 The Metal engine classifies 12³ tiles from their centre values with a
 threshold that accounts for float32 error. It then evaluates the field only
-at grid points incident to tiles it could not classify. Swift extracts the
-surface with marching tetrahedra and writes a binary STL. Dense mode
-evaluates every grid point and shares the same mesher and encoder.
+at grid points incident to tiles it could not classify. Metal compacts the
+uncertain tiles, counts triangles, scans rows in grid order and scatters
+marching tetrahedra into a persistent buffer in the same command buffer.
+For 144 uncertain tiles the two passes each visit 73,728 cells. Swift reads
+the triangle count and writes the binary STL. Dense mode visits all 884,736
+cells. Both paths check the same recorded STL hashes and volumes.
 
 Timings per edit, from the engine's own clock:
 
-- `metalMS`: buffer allocation, command submission and completion.
-- `meshMS`: surface extraction on the CPU.
+- `metalMS`: upload, command submission and completion, including GPU meshing.
+- `meshMS`: CPU handoff of the triangle buffer and count after completion.
 - `encodeMS`: binary STL encoding.
 - `nativeMS`: all of the above.
 
-[Recorded run](results/live-benchmark.json).
+The [recorded CPU mesher run](results/live-benchmark.json) charged extraction
+to `meshMS`. Compare `nativeMS` across versions. The engine allocates its
+buffers once at startup and fails an edit if its output exceeds capacity.
 
 ## Structural check
 

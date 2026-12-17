@@ -2,8 +2,8 @@ import Foundation
 
 let args = CommandLine.arguments
 guard args.count == 3 else { fatalError("Usage: live-engine <shader> <Lean output directory>") }
-let engine = try Engine(shader: args[1])
 let programs = try (0..<17).map { try Program(path: "\(args[2])/rib-\($0).prog") }
+let engine = try Engine(shader: args[1], programs: programs)
 let encoder = JSONEncoder()
 let output = FileHandle.standardOutput
 print("ready")
