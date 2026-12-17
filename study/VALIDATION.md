@@ -35,7 +35,10 @@ heights. None does:
 `study/voxel_mesh.py` and `study/run_fea.py` accept `coarse` (0.75 mm),
 `fine` (0.5 mm) and `0p375` (0.375 mm). Regenerating the 0.375 mm source solve
 from these commands matched the recorded CAD-Z stiffness (0.52079 N/mm) to
-1.2e-11. That solve has 374,340 hexahedra and peaked at 13.7 GB of memory.
+1.2e-11. That assembled solve had 374,340 hexahedra and peaked at 13.7 GB.
+The matrix-free six-wrench rerun gave 0.520792585689 N/mm, a relative
+difference of 2.30e-9. The full 0.375 mm command used 425,754,624 bytes
+peak RSS and 17.49 s wall time on an Apple M4 Max.
 
 ## Fixture and loads
 
@@ -105,10 +108,11 @@ gmsh quadratic tetrahedra with the same fixture. The code passes NAFEMS LE10
   more reliable than absolute values.
 - The voxel grids overstate the bore's loss: it keeps 99.7–99.9% of CAD-Z
   stiffness on tetrahedra against 99.1–99.3% on voxels.
-- The open span and curved-rib STLs could not be meshed: gmsh reports
-  overlapping facets near the thin rails. Their body-fitted check needs a
-  mesh-repair step first, so the voxel numbers above are the only ones for
-  those designs.
+- The revised [span exports](TET-REFERENCE.md#span-meshes) pass the gmsh
+  volume and Jacobian checks at 1.414 mm. Curved-rib torsional stiffness
+  retention changed by 1.990 percentage points between 2 and 1.414 mm,
+  above the 0.25-point limit. The plain solver reached its iteration cap
+  at 1.414 mm. The earlier voxel results refer to the original exports.
 
 ## Decision
 
@@ -121,8 +125,8 @@ The gate was at least 3% mass saved inside the original envelope with at most
   under planned loads and +2.6% under replay loads, but gives up 12% of
   torsional and 8% of axial stiffness. That is a trade an engineer could
   choose, not an improvement. Because voxels overstated the bore's loss,
-  the open span's verdict stays provisional until its STL meshes cleanly on
-  the body-fitted reference.
+  the open span's verdict stays provisional until a matched body-fitted
+  convergence study measures stiffness retention.
 - The curved-rib span only matches the source by adding material outside the
   envelope; the depth-only control shows thickening alone buys 1–2% stiffness.
 

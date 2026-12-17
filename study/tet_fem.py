@@ -57,7 +57,7 @@ def tet_volumes(mesh):
     return det / 6
 
 
-def mesh_stl(vertices, faces, size, stl_volume):
+def mesh_stl(vertices, faces, size, stl_volume, *, open_span=False):
     """Remesh a closed STL into tetrahedra of target edge length `size` (mm).
 
     The STL triangles are classified into smooth patches (40 degree feature
@@ -69,6 +69,11 @@ def mesh_stl(vertices, faces, size, stl_volume):
         gmsh.initialize()
         try:
             gmsh.option.setNumber("General.Terminal", 0)
+            if open_span:
+                # Keep thin window walls in small, reproducible surface patches.
+                # A chart spanning the full rib can fold during reparametrization.
+                gmsh.option.setNumber("General.NumThreads", 1)
+                gmsh.option.setNumber("Mesh.ReparamMaxTriangles", 5000)
             gmsh.merge(path)
             gmsh.model.mesh.classifySurfaces(40 * np.pi / 180, True, True, np.pi)
             gmsh.model.mesh.createGeometry()

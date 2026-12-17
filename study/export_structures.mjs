@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import Module from 'manifold-3d';
-import { encodeSTL } from './lib/stl.js';
+import { encodeCheckedSTL } from './lib/stl.js';
 
 const output = new URL('../out/structures/', import.meta.url);
 await mkdir(output, { recursive: true });
@@ -38,18 +38,20 @@ function aperture([cx,cy,rx,ry,skew]) {
 }
 
 function exportShape(spec, gain, profile) {
-  const loops = [spec.outline];
-  if (gain !== null) loops.push(...spec.windows.map(window => aperture(window).reverse()));
-  const section = new engine.CrossSection(loops);
+  const section = new engine.CrossSection([spec.outline]);
   const blank = section.extrude(8,0,0,[1,1],true);
   section.delete();
   if (gain === null) return blank;
-  const refined = blank.refineToLength(1.6);
+  const refined = blank.refineToLength(0.4);
   blank.delete();
-  const part = refined.warp(vertex => {
+  const warped = refined.warp(vertex => {
     vertex[2] *= 1 + gain * profile(vertex[0], vertex[2]);
   });
   refined.delete();
+  const windows = new engine.CrossSection(spec.windows.map(aperture));
+  const cutter = windows.extrude(16, 0, 0, [1, 1], true);
+  const part = warped.subtract(cutter);
+  for (const object of [windows, cutter, warped]) object.delete();
   return part;
 }
 
@@ -67,7 +69,7 @@ for (const label of gains) {
     const windows = gain === null ? 0 : spec.windows.length;
     if (object.status() !== 'NoError' || object.genus() !== windows) throw new Error(`Unexpected topology: ${kind} ${label}`);
     const mesh = object.getMesh();
-    const bytes = encodeSTL(mesh.vertProperties,mesh.triVerts,`${kind} ${label}, dimensions in mm`);
+    const bytes = encodeCheckedSTL(mesh.vertProperties,mesh.triVerts,`${kind} ${label}, dimensions in mm`);
     await writeFile(new URL(`${kind}-${label}.stl`, output), bytes);
     console.log(kind,label,`${object.volume().toFixed(2)} mm³`,`${windows} windows`);
   } finally {

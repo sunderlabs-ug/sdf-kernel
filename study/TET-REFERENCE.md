@@ -74,19 +74,39 @@ slightly above 100%. That noise is a few tenths of a percentage point at
 these sizes. Bore retention in CAD-Z is about 99.7–99.9% here, against
 99.11–99.29% on the voxel grids.
 
-### Curved-rib span
+### Span meshes
 
-Not solved. gmsh rejects the exported STL
-(`solo12-gait-topology-open-span-organic-45.stl`): reparametrization fails
-with the default patch size, and with smaller patches or the STL surface
-kept as-is the mesher reports intersecting facets. The thin rails are
-narrower than the element sizes used here. The STL needs a
-self-intersection check and repair before a body-fitted solve.
+The span exporter refines the blank before warping and subtracts windows
+afterward. It checks the float32 triangles for degeneracy, closure, winding
+and self-intersection. Both tested spans have six openings and a 1.48 mm
+minimum gap in the web midplane. The tetrahedral path verifies the checked
+STL hash and limits gmsh surface charts to 5,000 triangles. The report
+checks that every mesh level still names the current geometry hash and
+has a matching source solve at the same size.
+
+| Span | Target size | Tetrahedra | Volume error | Minimum Jacobian (mm³) | CAD-Z stiffness |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Plain, 0 | 1.414 mm | 56,242 | +0.08915% | 1.84e-8 | Mesh only |
+| Organic, 45 | 2.0 mm | 25,850 | +0.04056% | 2.72e-4 | 0.517918 N/mm |
+| Organic, 45 | 1.414 mm | 49,346 | +0.02766% | 2.99e-4 | 0.525511 N/mm |
+| Organic, 45 | 1.0 mm | 116,015 | +0.01294% | 1.07e-4 | Mesh only |
+
+Both organic solves passed the balance and reciprocity checks. The largest
+change in stiffness retention was 1.990 percentage points in torsion (Mx),
+from 91.47% to 93.46%. This exceeds the 0.25-point convergence criterion.
+gmsh flagged 10 ill-shaped tetrahedra at 1.414 mm. The new organic export
+adds 394.979 mm³ outside the source envelope.
+
+The plain mesh passed the volume and Jacobian checks at 1.414 mm, but CG
+reached its 3,000-iteration limit on the first load. At both 1 and 2 mm
+gmsh reported overlapping surface facets. These meshes do not support a
+stiffness claim.
 
 ## Reproduce
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+.venv-gait/bin/python -m unittest discover -s study -p test_tet_reference.py
 .venv-gait/bin/python study/check_le10.py
 for size in 2.0 1.414 1.0 0.707; do
   .venv-gait/bin/python study/tet_reference.py solve source "$size"
@@ -94,6 +114,10 @@ done
 for size in 1.414 1.0; do
   .venv-gait/bin/python study/tet_reference.py solve candidate "$size"
 done
+node study/export_open_span.mjs 0
+node study/export_open_span.mjs --organic 45
+.venv-gait/bin/python study/tet_reference.py solve topology-open-span-organic-45 2
+.venv-gait/bin/python study/tet_reference.py solve topology-open-span-organic-45 1.414
 .venv-gait/bin/python study/tet_reference.py report
 ```
 

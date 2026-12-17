@@ -85,11 +85,10 @@ number; the short version:
   <img alt="Tiles the Metal engine evaluates on the rib specimen" src="docs/images/tiles-light.png" width="420">
 </picture>
 
-On an Apple M4 Max, a certified sparse evaluation of the 97³ rib specimen
-takes 0.91 ms p50 including buffer allocation, and CPU marching tetrahedra
-take 10.2 ms, so meshing limits an edit. All 17 edits are certified and give
-byte-identical STLs in sparse and dense mode.
-[Recorded run](metal/results/live-benchmark.json) · [how it works](metal/LIVE.md).
+Metal evaluates the 97³ rib specimen and extracts triangles from the
+144 uncertain tiles in one command buffer. All 17 certified edits produce
+byte-identical STLs in sparse and dense mode and match the original CPU meshes.
+[CPU baseline](metal/results/live-benchmark.json) · [how it works](metal/LIVE.md).
 
 ## Setup
 
@@ -143,8 +142,8 @@ and writes everything under `out/`. The 0.375 mm voxel solve peaks at about
   outside the model.
 - The Solo12 gait is one published, simulated trot replayed with a fixed
   controller. It says nothing about real-robot efficiency.
-- The open-span and curved-rib STLs do not yet mesh in gmsh, so those designs
-  have voxel results only.
+- Both span STLs mesh at the tested 1.414 mm target. The curved-rib
+  result is from one level. The span comparison still needs a convergence study.
 - The Lean certificate covers tile signs for each emitted program, not mesh
   accuracy; a new program needs its own checker run.
 

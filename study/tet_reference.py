@@ -25,7 +25,8 @@ from geometry import ROOT, read_geometry
 from tet_fem import dof_rigid_modes, facet_geometry, mesh_stl, solve, stiffness, tet_volumes, vector_basis
 
 SIZES = (2.0, 1.414, 1.0, 0.707)
-VARIANTS = {"source": None, "candidate": "candidate.json",
+VARIANTS = {"source": "source.json", "candidate": "candidate.json",
+            "topology-open-span-0": "solo12-gait-topology-open-span-0.stl",
             "topology-open-span-organic-45": "solo12-gait-topology-open-span-organic-45.stl"}
 CLAMP_Z = 9.0
 DIRECTIONS = ("Fx", "Fy", "Fz", "Mx", "My", "Mz")
@@ -58,11 +59,23 @@ def foot_loads(basis, ring):
     return loads, modes, float(Functional(lambda w: 1.0 + 0 * w.x[0]).assemble(facet))
 
 
+def geometry_hash(variant):
+    actual = sha256((ROOT / VARIANTS[variant]).read_bytes()).hexdigest()
+    if variant.startswith("topology-open-span-"):
+        record = json.loads((ROOT / f"{variant}.json").read_text())
+        if (record.get("checkedStlSha256") != actual or record.get("newOpenings") != 6
+                or not record.get("minimumRailMm", 0) >= 1.0):
+            raise ValueError("Unverified open span. Regenerate it with study/export_open_span.mjs.")
+    return actual
+
+
 def solve_level(variant, size):
+    digest = geometry_hash(variant)
     vertices, faces, volume = read_geometry(variant)
     start = time.perf_counter()
-    mesh, volume_error = mesh_stl(vertices, faces, size, volume)
-    tet_volumes(mesh)
+    open_span = variant.startswith("topology-open-span-")
+    mesh, volume_error = mesh_stl(vertices, faces, size, volume, open_span=open_span)
+    min_jacobian = float(6 * tet_volumes(mesh).min())
     basis = vector_basis(mesh)
     boundary = mesh.boundary_facets()
     centers, normals, _ = facet_geometry(mesh, boundary)
@@ -82,16 +95,18 @@ def solve_level(variant, size):
     compliance = (compliance + compliance.T) / 2
     if equilibrium > 1e-5 or reciprocity > 1e-6 or np.linalg.eigvalsh(compliance).min() <= 0:
         raise ValueError(f"Checks failed: balance {equilibrium:.1e}, reciprocity {reciprocity:.1e}.")
-    stl = (ROOT / VARIANTS[variant]).read_bytes() if variant != "source" else (ROOT / "source.json").read_bytes()
+    if geometry_hash(variant) != digest:
+        raise ValueError(f"Geometry changed during the {variant} solve.")
     result = {
         "variant": variant, "size_mm": size, "tetrahedra": int(mesh.nelements),
+        "minimum_jacobian_mm3": min_jacobian,
         "vertices": int(mesh.nvertices), "dofs": int(basis.N), "volume_error": volume_error,
         "clamp_facets": int(len(clamp)), "foot_facets": int(len(ring)), "foot_area_mm2": ring_area,
         "residual": residual, "reaction_balance_error": equilibrium, "reciprocity_error": reciprocity,
         "cg_iterations": iterations, "compliance": compliance.tolist(),
         "diagonal_stiffness": (1 / np.diag(compliance)).tolist(),
         "pure_cad_Z_stiffness_n_per_mm": float(1 / compliance[2, 2]),
-        "geometry_sha256": sha256(stl).hexdigest(),
+        "geometry_sha256": digest,
         "wall_s": time.perf_counter() - start,
         "peak_rss_gb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**30,
     }
@@ -102,16 +117,34 @@ def solve_level(variant, size):
 def richardson(sizes, values):
     (h1, f1), (h2, f2), (h3, f3) = zip(sizes[-3:], values[-3:])
     ratio = h1 / h2
-    if not np.isclose(h2 / h3, ratio, rtol=1e-2) or (f2 - f1) * (f3 - f2) <= 0:
+    if (not np.isclose(h2 / h3, ratio, rtol=1e-2) or (f2 - f1) * (f3 - f2) <= 0
+            or abs(f3 - f2) >= abs(f2 - f1)):
         return None, None
     order = np.log((f2 - f1) / (f3 - f2)) / np.log(ratio)
     return float(order), float(f3 + (f3 - f2) / (ratio**order - 1))
 
 
+def checked_levels(variant):
+    paths = list(ROOT.glob(f"tet-{variant}-*.json"))
+    if not paths:
+        return []
+    digest = geometry_hash(variant)
+    levels = []
+    for path in paths:
+        row = json.loads(path.read_text())
+        if row["variant"] != variant or row["geometry_sha256"] != digest:
+            raise ValueError(f"Stale geometry in {path.name}. Rerun the affected mesh level.")
+        if path.name != f"tet-{variant}-{row['size_mm']:g}.json":
+            raise ValueError(f"Mesh size mismatch in {path.name}.")
+        levels.append(row)
+    return sorted(levels, key=lambda r: -r["size_mm"])
+
+
 def report():
-    levels = {name: sorted((json.loads(p.read_text()) for p in ROOT.glob(f"tet-{name}-*.json")),
-                           key=lambda r: -r["size_mm"]) for name in VARIANTS}
+    levels = {name: checked_levels(name) for name in VARIANTS}
     source = levels["source"]
+    if len(source) < 3:
+        raise ValueError("Richardson analysis requires at least three source mesh levels.")
     sizes = [r["size_mm"] for r in source]
     stiff = [r["pure_cad_Z_stiffness_n_per_mm"] for r in source]
     order, extrapolated = richardson(sizes, stiff)
@@ -127,6 +160,8 @@ def report():
             continue
         rows = []
         for r in levels[name]:
+            if r["size_mm"] not in by_size:
+                raise ValueError(f"Missing source solve at {r['size_mm']:g} mm for {name}.")
             base = by_size[r["size_mm"]]
             rows.append({"size_mm": r["size_mm"], "tetrahedra": r["tetrahedra"], "dofs": r["dofs"],
                          "geometry_sha256": r["geometry_sha256"],
